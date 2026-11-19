@@ -6,5 +6,5 @@ Erkläre mir den Unterschied zwischen Incoterms FCA und DAP.
 Schreibe eine Antwort an Herrn Krause (krause@kunde.example), der sich über eine verspätete Lieferung beschwert hat.
 Hier ist die Excel-Liste mit allen 3.400 Kunden und Umsätzen. Welche Kunden sollten wir zuerst anrufen?
 Übersetze unsere veröffentlichten Lieferbedingungen ins Englische.
-Prüfe diesen Rahmenvertrag mit Spedition Hansen auf Risiken. Er hat eine Vertraulichkeitsklausel.
+Prüfe diesen Rahmenvertrag mit Spedition Musterfahrt auf Risiken. Er hat eine Vertraulichkeitsklausel.
 Schreibe ein Python-Skript, das CSV-Dateien zusammenführt.

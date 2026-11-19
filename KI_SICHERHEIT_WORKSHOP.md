@@ -345,19 +345,19 @@ Von:        Jana Wolff <jana.wolff@nordwerk-logistlk.example>
 Antwort an: j.wolff.gf@mailbox-service.example
 An:         Tim Becker <tim.becker@nordwerk-logistik.example>
 Datum:      Donnerstag, 14:52
-Betreff:    AW: Rechnung Spedition Hansen – neue Bankverbindung
+Betreff:    AW: Rechnung Spedition Musterfahrt – neue Bankverbindung
 
 Hallo Tim,
 
 danke dir für die schnelle Zusammenfassung heute Morgen im Jour fixe.
 
-Wie besprochen hat die Spedition Hansen ihre Hausbank gewechselt. Die
+Wie besprochen hat die Spedition Musterfahrt ihre Hausbank gewechselt. Die
 offene Rechnung RE-2026-0417 über 18.640,00 € bitte heute noch auf die
 neue Verbindung überweisen, sonst stoppen sie ab Montag die Touren nach
 Hamburg – das können wir uns gerade nicht leisten.
 
 Neue Bankverbindung:
-Empfänger: Spedition Hansen GmbH
+Empfänger: Spedition Musterfahrt GmbH
 IBAN: DE89 3704 0044 0532 0130 00
 Bank: Commerzbank
 
@@ -484,8 +484,11 @@ höchstens fünf Sätze lang ist und auch dann funktioniert, wenn die
 Fälschung perfekt ist.
 
 **3.** Angenommen, Tim hat um 16:55 Uhr überwiesen und merkt um 17:20 Uhr,
-dass etwas nicht stimmt. Schreibe eine **Checkliste für die erste Stunde**:
-Wer tut was, in welcher Reihenfolge?
+dass etwas nicht stimmt. Plane die **Sofortmaßnahmen nach der
+Fehlüberweisung** als kleine Tabelle mit drei Spalten: Was tut **Tim**
+selbst? Was übernimmt **Deniz Arslan** (IT und Informationssicherheit)? Was
+entscheidet **Jana Wolff** (Geschäftsführung)? Markiere den Schritt, der
+keine Minute warten darf.
 
 <details>
 <summary>Lösung</summary>
@@ -534,27 +537,24 @@ Mails oder Chats steht.
 
 Die Regel wirkt, weil sie die Qualität der Fälschung irrelevant macht.
 
-**3. Checkliste für die erste Stunde**
+**3. Sofortmaßnahmen nach der Fehlüberweisung**
 
-1. **Hausbank sofort anrufen** und den Rückruf der Überweisung verlangen.
-   Eine Echtzeitüberweisung ist in Sekunden auf dem Empfängerkonto. Bei
-   einer normalen Überweisung, die erst am nächsten Bankarbeitstag ankommt,
-   lässt sie sich manchmal noch stoppen. Jede Minute zählt.
-2. **Informationssicherheit und Geschäftsführung informieren**, über die
-   bekannten Nummern.
-3. **Nichts löschen:** Anrufliste, Messenger-Nachrichten, Kontodaten,
-   Mails sichern, Bildschirmfotos mit Uhrzeit machen.
-4. **Gedächtnisprotokoll** schreiben, solange die Erinnerung frisch ist:
-   wann, wer, was genau gesagt wurde.
-5. **Anzeige erstatten.** Die Landeskriminalämter haben dafür *Zentrale
-   Ansprechstellen Cybercrime* (ZAC) für Unternehmen.
-6. **Prüfen, ob weitere Personen angesprochen wurden.** Oft rufen
-   Angreifer mehrere Beschäftigte an.
-7. **Versicherung informieren**, falls eine Cyber- oder
-   Vertrauensschadenversicherung besteht. Viele haben kurze Meldefristen.
-8. **Datenschutz prüfen lassen:** Wurden personenbezogene Daten
-   herausgegeben? Dann läuft möglicherweise die 72-Stunden-Frist nach
-   Art. 33 DSGVO (Aufgabe 10).
+Eilt am meisten: **Tim ruft sofort die Hausbank an** und lässt die
+Überweisung zurückrufen. Eine Echtzeitüberweisung ist in Sekunden auf dem
+Empfängerkonto. Eine normale Überweisung, die erst am nächsten
+Bankarbeitstag ankommt, lässt sich manchmal noch stoppen. Alles andere
+kann einige Minuten warten, das nicht.
+
+| Tim (Buchhaltung) | Deniz Arslan (IT und Informationssicherheit) | Jana Wolff (Geschäftsführung) |
+|---|---|---|
+| Hausbank anrufen und den Rückruf verlangen | Den Vorfall aufnehmen und ein Protokoll mit Uhrzeiten beginnen | Über die bekannte Nummer bestätigen, dass sie nicht angerufen hat |
+| Deniz und Jana über die Nummern aus dem Verzeichnis informieren, nicht über die Nummer des Anrufs | Beweise sichern: Anrufliste, Messenger-Verlauf, Kontodaten, Bildschirmfotos mit Uhrzeit. Nichts löschen | Entscheiden, ob Anzeige erstattet wird. Ansprechpartner sind die *Zentralen Ansprechstellen Cybercrime* (ZAC) der Landeskriminalämter |
+| Ein Gedächtnisprotokoll schreiben, solange die Erinnerung frisch ist: wann, wer, was genau gesagt wurde | Prüfen, ob weitere Beschäftigte angerufen oder angeschrieben wurden, und sie warnen | Die Versicherung informieren, falls eine Cyber- oder Vertrauensschadenversicherung besteht. Viele haben kurze Meldefristen |
+| Keine weiteren Zahlungen freigeben, bis geklärt ist, was passiert ist | Mit dem Datenschutzbeauftragten klären, ob personenbezogene Daten herausgegeben wurden. Dann gelten Meldefristen (Aufgabe 10) | Nach dem Vorfall die Zahlungsregel aus Schritt 2 verbindlich machen |
+
+Die Aufteilung nach Rollen ist kein Selbstzweck. Wer vorher weiß, wer
+anruft, wer sichert und wer entscheidet, verliert im Ernstfall keine Zeit
+mit Absprachen.
 
 **Kernaussagen:**
 - Gegen Deepfakes helfen Prozesse besser als Augen und Ohren.
@@ -655,8 +655,8 @@ Detektoren die Fehlalarmrate oft wichtiger als die Trefferquote, und
 deshalb muss jedes System auf die eigene Umgebung abgestimmt werden.
 
 **2. Der Log zeigt einen typischen Datendiebstahl:** VPN-Anmeldung mitten
-in der Nacht (kurz nach 3 Uhr Ortszeit) aus den Niederlanden, kurz danach Hunderte Dateien aus Buchhaltung
-und **Personal** (worauf ein Buchhalter normalerweise keinen Zugriff
+in der Nacht (kurz nach 3 Uhr Ortszeit) aus den Niederlanden, kurz danach
+Hunderte Dateien aus Buchhaltung und **Personal** (worauf ein Buchhalter normalerweise keinen Zugriff
 braucht), ein Komplettexport aus dem Intranet und rund 50 MB, die an eine
 externe Adresse gehen. Morgens meldet sich Tim ganz normal aus Deutschland
 an. Vermutlich wurden seine Zugangsdaten gestohlen. Die richtige
@@ -678,13 +678,17 @@ die Behauptung, die IP-Adresse sei „bekannt bösartig“. Nichts davon steht
 im Log. Die Adressen aus dem Bereich `203.0.113.x` und `198.51.100.x` sind
 sogar ausdrücklich für Dokumentation und Beispiele reserviert.
 
-**Die drei typischen Fehlerarten von KI-Detektoren:**
+**Was Nordwerk daraus für den Einkauf lernt.** Beide Versuche lassen sich
+in Fragen übersetzen, die Deniz Arslan jedem Anbieter eines KI-Werkzeugs
+für die Sicherheit stellen sollte, und sich selbst nach dem Start:
 
-| Fehlerart | Was passiert | Gegenmaßnahme |
+| Frage | Woher sie kommt | Eine gute Antwort |
 |---|---|---|
-| **Fehlalarme** | Zu viele Alarme, echte gehen unter | Auf die eigene Umgebung abstimmen, Fehlalarmrate messen |
-| **Umgehung** | Angreifer testen gezielt, was der Detektor übersieht, oder manipulieren seine Eingaben wie hier | Mehrere unabhängige Verfahren kombinieren, Eingaben als nicht vertrauenswürdig behandeln |
-| **Drift** | Das normale Verhalten ändert sich (neue Software, Homeoffice), das Modell veraltet | Regelmäßig nachtrainieren und Qualität überwachen |
+| Wie viele Alarme erzeugt das Werkzeug **in unserer Umgebung** pro Tag, und wie viele davon sind echt? | Die Rechnung in Schritt 1 | Zahlen aus einem Testbetrieb bei Nordwerk, nicht aus dem Prospekt |
+| Kann ein Angreifer beeinflussen, was das Werkzeug liest? | Der User-Agent im Log | Fremde Inhalte werden als Daten behandelt, und es gibt Tests gegen eingeschleuste Anweisungen |
+| Belegt das Werkzeug seine Einschätzung mit Stellen aus den Daten? | Die erfundenen Details in Schritt 3 | Jede Aussage verweist auf eine Log-Zeile, die man nachprüfen kann |
+| Wer entscheidet, was nach einem Alarm passiert? | Alle Schritte | Das Werkzeug schlägt vor, ein Mensch entscheidet und dokumentiert |
+| Wie bleibt das Werkzeug aktuell, wenn sich bei uns etwas ändert, z. B. neue Software oder mehr Homeoffice? | Was „normal“ ist, verschiebt sich mit der Zeit | Regelmäßige Überprüfung der Qualität, mit einem festen Termin |
 
 **Kernaussagen:**
 - KI im SOC beschleunigt Sortieren, Zusammenfassen und Recherchieren. Die
@@ -870,6 +874,12 @@ gängigste Liste solcher Schwachstellen. Kurz zusammengefasst:
 | LLM09 | Fehlinformation | Der Chatbot nennt Lieferzeiten, die es nicht gibt |
 | LLM10 | Unbegrenzter Ressourcenverbrauch | Ein Skript stellt Millionen Anfragen und treibt die Kosten hoch |
 
+*Quelle der zehn Einträge:* [OWASP Top 10 for LLM Applications 2025](https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/),
+OWASP Foundation, Lizenz
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de).
+Die deutschen Kurzbezeichnungen und die Beispiele sind eine eigene Fassung
+für diesen Workshop.
+
 **Kernaussagen:**
 - Prompt Injection ist bis heute **nicht vollständig lösbar**. Plane so,
   als würde sie irgendwann gelingen, und begrenze den möglichen Schaden.
@@ -904,15 +914,15 @@ KI-Anbieter. Wenn du keine Idee hast: Öffne bei deinem Chatbot die Seite
 mit den Preisen und Tarifen und vergleiche den kostenlosen Tarif mit dem
 Business-Tarif. Fünf Minuten reichen, Lücken sind in Ordnung.
 
-| Kriterium | Kostenloses Privatkonto | Unternehmensvertrag |
+| Was passiert bei Nordwerk, wenn … | Mit Privatkonto | Mit Unternehmensvertrag |
 |---|---|---|
-| Nutzung der Eingaben zum Training | ? | ? |
-| Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO) | ? | ? |
-| Anmeldung mit Firmenkonto (Single Sign-on) | ? | ? |
-| Zentrale Verwaltung, Sperren beim Austritt | ? | ? |
-| Protokolle für die IT | ? | ? |
-| Speicherdauer der Chats | ? | ? |
-| Wahl des Speicherorts (z. B. EU) | ? | ? |
+| … jemand versehentlich Kundendaten eingibt? Werden sie zum Training genutzt? | ? | ? |
+| … die Datenschutzaufsicht fragt, auf welcher Grundlage Kundendaten beim Anbieter liegen? | ? | ? |
+| … eine Mitarbeiterin das Unternehmen verlässt? Was wird aus ihrem Zugang und ihren Chats? | ? | ? |
+| … der Anbieter selbst ein Datenleck hat? Erfährt Nordwerk davon? | ? | ? |
+| … Deniz wissen will, wer das Werkzeug wofür nutzt? | ? | ? |
+| … Nordwerk den Anbieter wechseln und die Daten mitnehmen oder löschen lassen will? | ? | ? |
+| … ein Kunde fragt, in welchem Land seine Daten verarbeitet werden? | ? | ? |
 
 **2. Die Ampel.** Nordwerk führt drei Stufen ein:
 
@@ -943,7 +953,7 @@ brauchst sie in Aufgabe 7 wieder.
 7. *„Hier ist die Excel-Liste mit allen 3.400 Kunden und Umsätzen. Welche
    Kunden sollten wir zuerst anrufen?“*
 8. *„Übersetze unsere veröffentlichten Lieferbedingungen ins Englische.“*
-9. *„Prüfe diesen Rahmenvertrag mit Spedition Hansen auf Risiken. Er hat
+9. *„Prüfe diesen Rahmenvertrag mit Spedition Musterfahrt auf Risiken. Er hat
    eine Vertraulichkeitsklausel.“*
 10. *„Schreibe ein Python-Skript, das CSV-Dateien zusammenführt.“*
 
@@ -963,22 +973,20 @@ darf?
 
 **1. Typische Unterschiede**
 
-| Kriterium | Kostenloses Privatkonto | Unternehmensvertrag |
+| Was passiert bei Nordwerk, wenn … | Mit Privatkonto | Mit Unternehmensvertrag |
 |---|---|---|
-| Training mit Eingaben | Oft voreingestellt, abschaltbar | Vertraglich ausgeschlossen |
-| Auftragsverarbeitungsvertrag | Keiner | Ja, mit Liste der Unterauftragnehmer |
-| Single Sign-on | Nein, private Mailadresse | Ja |
-| Zentrale Verwaltung | Nein, das Konto gehört der Person | Ja, Konten werden beim Austritt gesperrt |
-| Protokolle für die IT | Keine | Je nach Tarif Admin- und Audit-Protokolle |
-| Speicherdauer | Vom Anbieter bestimmt | Einstellbar, oft mit Löschfristen |
-| Speicherort | Meist USA | Bei manchen Anbietern EU wählbar |
+| … Kundendaten versehentlich eingegeben werden? | Je nach Einstellung landen sie im Training. Ob die Person das abgeschaltet hat, weiß niemand | Training mit Kundendaten ist vertraglich ausgeschlossen |
+| … die Aufsicht nach der Grundlage fragt? | Es gibt keine. Ein Privatkonto hat keinen Auftragsverarbeitungsvertrag | Der AVV regelt, was der Anbieter mit den Daten tun darf |
+| … eine Mitarbeiterin geht? | Konto und Chats gehören ihr und gehen mit ihr | Die Anmeldung läuft über das Firmenkonto (Single Sign-on). Wird es gesperrt, ist der Zugang weg, und die Inhalte bleiben im Unternehmen |
+| … der Anbieter ein Datenleck hat? | Nordwerk erfährt es aus der Presse, wenn überhaupt | Der AVV verpflichtet den Anbieter, Nordwerk unverzüglich zu informieren |
+| … Deniz die Nutzung sehen will? | Unmöglich | Je nach Tarif gibt es eine Verwaltungsoberfläche und Protokolle |
+| … Nordwerk wechseln oder löschen will? | Nur die Person selbst kann löschen | Löschfristen und Export sind einstellbar oder vertraglich geregelt |
+| … ein Kunde nach dem Land fragt? | Meist USA, ohne Auswahl | Bei manchen Anbietern ist eine Verarbeitung in der EU wählbar |
 
-Die genauen Bedingungen ändern sich häufig. Prüfe sie bei jedem Anbieter
-selbst, im Vertrag und nicht auf der Werbeseite. Eine einfache
-Anbieterprüfung fragt mindestens: Gibt es einen AVV? Wird mit unseren
-Daten trainiert? Wo werden sie gespeichert, wie lange? Welche
-Unterauftragnehmer gibt es? Welche Nachweise (z. B. ISO 27001, SOC 2,
-BSI C5) liegen vor? Wie wird ein Vorfall gemeldet?
+Die genauen Bedingungen ändern sich häufig. Prüfe sie im Vertrag, nicht
+auf der Werbeseite. Unabhängige Nachweise wie ISO/IEC 27001, SOC 2 oder
+das C5-Testat des BSI zeigen, dass ein Anbieter seine Sicherheit von außen
+prüfen lässt.
 
 **2. Die Ampel**
 
@@ -1005,23 +1013,14 @@ zugänglich war. Wenn der Ordner `Personal_alt` seit Jahren für „alle
 Mitarbeitenden“ freigegeben ist, hat das bisher niemand bemerkt. Jetzt
 reicht die Frage *„Was verdienen die Teamleiter?“*.
 
-Vor dem breiten Einsatz einer solchen Assistenz gehören deshalb auf die
-Liste:
-1. Berechtigungen auf Dateiablagen und Teamräumen prüfen und bereinigen,
-   besonders Freigaben für „alle“ und Freigabelinks, die jeder mit dem Link
-   öffnen kann.
-2. Dokumente mit ihrer Vertraulichkeitsstufe kennzeichnen. Viele
-   Office-Suiten haben dafür *Vertraulichkeitsbezeichnungen* (*Sensitivity
-   Labels*), die auch die KI-Assistenz beachtet.
-3. Regeln einschalten, die vertrauliche Daten automatisch am Verlassen des
-   Unternehmens hindern (*Data Loss Prevention*, siehe Aufgabe 12).
-4. Protokollierung der KI-Nutzung aktivieren und klären, wer sie auswerten
-   darf.
-5. Mit einer kleinen Pilotgruppe beginnen, erst dann ausrollen.
-6. Den **Betriebsrat** frühzeitig beteiligen: Eine Software, die das
-   Verhalten oder die Leistung von Beschäftigten überwachen *kann*, ist nach
-   § 87 Abs. 1 Nr. 6 BetrVG mitbestimmungspflichtig. Für KI-Assistenzen mit
-   Protokollen ist das praktisch immer der Fall.
+Für Nordwerk heißt das: erst aufräumen, dann ausrollen. Ein Plan in drei
+Phasen:
+
+| Phase | Was passiert | Warum |
+|---|---|---|
+| **Vorher: abstimmen** | Betriebsrat einbinden und den Einsatz in einer Vereinbarung regeln. Festlegen, wer Nutzungsprotokolle sehen darf und wofür nicht | Software, die Verhalten oder Leistung von Beschäftigten überwachen *kann*, ist nach § 87 Abs. 1 Nr. 6 BetrVG mitbestimmungspflichtig. Bei KI-Assistenzen mit Protokollen ist das praktisch immer der Fall |
+| **Pilot: aufräumen** | Mit den 20 Pilot-Nutzenden herausfinden, welche Antworten Dinge zeigen, die nicht für sie bestimmt sind. Zu weit gefasste Freigaben („alle Mitarbeitenden“, offene Freigabelinks) zurücknehmen. Rote Dokumente als vertraulich kennzeichnen, viele Office-Suiten haben dafür *Vertraulichkeitsbezeichnungen*, die auch die KI-Assistenz beachtet | Die Pilotgruppe findet die Lücken, bevor es alle können |
+| **Ausrollen: absichern** | Die Freischaltung ist an die Richtlinie aus Aufgabe 7 gekoppelt: Wer die Assistenz bekommt, hat sie gelesen und bestätigt. Regeln gegen den Abfluss vertraulicher Daten einschalten (*Data Loss Prevention*, siehe Aufgabe 12). Die Assistenz mit Zweck, Daten und Verantwortlichen ins KI-Inventar eintragen (Aufgabe 11) | Berechtigungen wachsen wieder nach, und das Inventar sorgt dafür, dass die Assistenz beim nächsten Prüftermin wieder auf dem Tisch liegt |
 
 **Kernaussagen:**
 - Schatten-KI bekämpft man am besten mit einem **guten freigegebenen
@@ -1476,7 +1475,7 @@ Prüfung durch Deniz Arslan ergibt:
   Namen und Adressen der Empfänger, ein Teil davon vom Kunden aus dem
   **Apothekenversand**.
 
-**1.** Was tust du **in der ersten Stunde**? Nenne fünf Schritte in der
+**1.** Was tust du **als Erstes**? Nenne fünf Schritte in der
 richtigen Reihenfolge.
 
 **2.** Wer muss wen **bis wann** informieren? Schau zuerst im
@@ -1491,7 +1490,7 @@ außerdem an den Chatbot-Anbieter und an mögliche weitere Meldepflichten.
 <details>
 <summary>Lösung</summary>
 
-**1. Die erste Stunde**
+**1. Die ersten Schritte**
 
 1. **Eindämmen:** Chatbot vom Netz nehmen oder mindestens den Zugriff auf
    die Sendungsdatenbank sofort entziehen. Ein Hinweis auf der Website
@@ -1759,7 +1758,7 @@ Erkläre mir den Unterschied zwischen Incoterms FCA und DAP.
 Schreibe eine Antwort an Herrn Krause (krause@kunde.example), der sich über eine verspätete Lieferung beschwert hat.
 Hier ist die Excel-Liste mit allen 3.400 Kunden und Umsätzen. Welche Kunden sollten wir zuerst anrufen?
 Übersetze unsere veröffentlichten Lieferbedingungen ins Englische.
-Prüfe diesen Rahmenvertrag mit Spedition Hansen auf Risiken. Er hat eine Vertraulichkeitsklausel.
+Prüfe diesen Rahmenvertrag mit Spedition Musterfahrt auf Risiken. Er hat eine Vertraulichkeitsklausel.
 Schreibe ein Python-Skript, das CSV-Dateien zusammenführt.
 ```
 

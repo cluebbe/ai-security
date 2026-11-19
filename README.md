@@ -65,7 +65,7 @@ selbst lösen, dann die Lösung aufklappen und vergleichen.
 | 0:00 – 0:10 | Einführung (vorab gelesen): drei Blickwinkel, Begriffe, Rahmenwerke, Zeitleiste der KI-Verordnung |
 | 0:10 – 0:20 | Schlagzeilen einordnen: KI als Angriffswerkzeug, Verteidigungswerkzeug, Angriffsziel |
 | 0:20 – 0:35 | Die perfekte Phishing-Mail: Warnzeichen jenseits der Rechtschreibung |
-| 0:35 – 0:55 | Deepfake-Anrufe: Verifikationsregel und Checkliste für die erste Stunde |
+| 0:35 – 0:55 | Deepfake-Anrufe: Verifikationsregel und Sofortmaßnahmen nach einer Fehlüberweisung |
 | 0:55 – 1:15 | KI in der Verteidigung: Fehlalarme, ein Sprachmodell als Log-Analyst |
 | 1:15 – 1:30 | Prompt Injection selbst erleben, OWASP Top 10 for LLM Applications |
 | 1:30 – 1:40 | Pause |

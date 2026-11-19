@@ -1,0 +1,12 @@
+# Privates Referenzmaterial (Theorieskript) — nicht Teil dieses Repositorys
+*.pdf
+
+venv/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Lokale Testläufe und Editor-Einstellungen
+test/
+.vscode/

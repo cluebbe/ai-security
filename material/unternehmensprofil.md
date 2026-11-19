@@ -11,6 +11,10 @@ Firmen oder Personen sind zufällig.*
 - Zwei Lagerstandorte, eigener Fuhrpark mit 35 Lkw.
 - Kunden: mittelständische Händler aus der Region, darunter ein
   Online-Apotheken-Versender.
+- Nordwerk lagert, verpackt und versendet Waren im Auftrag dieser Händler.
+  Die Daten der Empfängerinnen und Empfänger verarbeitet Nordwerk dabei
+  **im Auftrag** der Händler. Dafür gibt es mit jedem Händler einen
+  Auftragsverarbeitungsvertrag.
 - Ein Betriebsrat ist gewählt.
 
 ## Personen (alle erfunden)
@@ -18,7 +22,7 @@ Firmen oder Personen sind zufällig.*
 | Name | Rolle |
 |---|---|
 | Jana Wolff | Geschäftsführerin |
-| Tim Becker | Buchhaltung, gibt Zahlungen bis 20.000 € frei |
+| Tim Becker | Buchhaltung, gibt Zahlungen bis 20.000 € allein frei, darüber zusammen mit der Geschäftsführerin |
 | Deniz Arslan | IT-Leiter und Informationssicherheitsbeauftragter |
 | Petra Lindner | Leiterin Personal |
 | Kanzlei Datenwerk | Externer Datenschutzbeauftragter |

@@ -1,11 +1,13 @@
 # Workshop: KI-Sicherheit, Datenschutz und Regulierung im Unternehmen
 
-**Dauer:** 3 Stunden, zwei Blöcke à 90 Minuten mit Pause · **Niveau:**
-Einsteiger bis Fortgeschrittene · **Voraussetzungen:** keine
-Programmierkenntnisse. Du solltest einen Webbrowser bedienen und Dateien
-anlegen können. Grundbegriffe der IT-Sicherheit (Phishing, Passwort,
-Firewall) helfen, sind aber nicht nötig. Der Python-Teil am Ende ist
-optional.
+**Dauer:** 3,5 Stunden, zwei Blöcke (90 und 105 Minuten) mit Pause ·
+**Niveau:** Einsteiger · **Voraussetzungen:** keine Vorkenntnisse in
+IT-Sicherheit, Datenschutz oder Recht, keine Programmierkenntnisse. Du
+solltest einen Webbrowser bedienen und Dateien speichern können. Der
+Python-Teil am Ende ist optional.
+
+> **Unbekannter Begriff?** Alle Fachbegriffe stehen mit einer kurzen
+> Erklärung im [Glossar](#glossar) am Ende.
 
 > **Kein Rechtsrat.** Dieser Workshop erklärt die Regeln der DSGVO und der
 > KI-Verordnung so, dass du die richtigen Fragen stellen kannst. Er ersetzt
@@ -40,6 +42,71 @@ Geschäftsführerin, ein IT-Leiter, der zugleich für Informationssicherheit
 zuständig ist, ein Betriebsrat. Nordwerk setzt schon KI ein, hat aber noch
 keine Regeln dafür. Am Ende des Workshops hast du die wichtigsten Bausteine
 dafür entworfen.
+
+Alles, was du über Nordwerk wissen musst, steht im Unternehmensprofil. Lege
+die Datei gleich zu Beginn an (wie das geht, steht unter *So legst du eine
+Materialdatei an*) und lies sie einmal durch. Du brauchst sie in mehreren
+Aufgaben.
+
+<details>
+<summary>unternehmensprofil.md: Inhalt zum Kopieren</summary>
+
+````markdown
+# Unternehmensprofil — Nordwerk Logistik GmbH
+
+*Erfundenes Unternehmen für diesen Workshop. Ähnlichkeiten mit realen
+Firmen oder Personen sind zufällig.*
+
+## Eckdaten
+
+- Kontraktlogistik und Lagerdienstleistungen in Musterstadt, gegründet 2008.
+- 240 Beschäftigte: 170 im Lager und Fuhrpark, 70 in Verwaltung, Vertrieb,
+  Kundenservice und IT.
+- Zwei Lagerstandorte, eigener Fuhrpark mit 35 Lkw.
+- Kunden: mittelständische Händler aus der Region, darunter ein
+  Online-Apotheken-Versender.
+- Nordwerk lagert, verpackt und versendet Waren im Auftrag dieser Händler.
+  Die Daten der Empfängerinnen und Empfänger verarbeitet Nordwerk dabei
+  **im Auftrag** der Händler. Dafür gibt es mit jedem Händler einen
+  Auftragsverarbeitungsvertrag.
+- Ein Betriebsrat ist gewählt.
+
+## Personen (alle erfunden)
+
+| Name | Rolle |
+|---|---|
+| Jana Wolff | Geschäftsführerin |
+| Tim Becker | Buchhaltung, gibt Zahlungen bis 20.000 € allein frei, darüber zusammen mit der Geschäftsführerin |
+| Deniz Arslan | IT-Leiter und Informationssicherheitsbeauftragter |
+| Petra Lindner | Leiterin Personal |
+| Kanzlei Datenwerk | Externer Datenschutzbeauftragter |
+
+## IT und KI heute
+
+- E-Mail und Office laufen in einer Cloud-Suite mit Unternehmenslizenz.
+- Eine KI-Assistenz für die Office-Suite ist für 20 Pilot-Nutzende
+  freigeschaltet.
+- Der Kundenservice nutzt seit drei Monaten einen KI-Chatbot auf der
+  Website. Er kann den Sendungsstatus abfragen.
+- Mehrere Beschäftigte nutzen privat registrierte KI-Chatbots für die
+  Arbeit. Eine Freigabe dafür gibt es nicht.
+- Eine KI-Richtlinie, ein KI-Inventar und eine Schulung gibt es noch nicht.
+
+## Geplant
+
+- Vorauswahl von Bewerbungen für Lagerstellen mit einem KI-Dienst eines
+  US-Anbieters.
+- Automatische Auswertung der Scanner-Daten im Lager, um Aufgaben an
+  Beschäftigte zu verteilen.
+
+## Kontakte und Domains
+
+- Website: `nordwerk-logistik.example`
+- E-Mail-Adressen: `vorname.nachname@nordwerk-logistik.example`
+- Zentrale: 01234 55660
+````
+
+</details>
 
 ### Fünf Begriffe in Alltagssprache
 
@@ -107,21 +174,38 @@ welches Werk welche Frage beantwortet.
 
 Bitte erledige diese Schritte **vorher**. Alle Konten sind kostenlos.
 
-**1. Ein Konto bei einem KI-Chatbot.** Zum Beispiel
+**1. Konten bei zwei KI-Chatbots.** Zum Beispiel
 [ChatGPT](https://chatgpt.com), [Claude](https://claude.ai),
 [Gemini](https://gemini.google.com) oder
 [Microsoft Copilot](https://copilot.microsoft.com). Kostenlose Konten haben
-Tageslimits. Wenn du eins erreichst, wechsle zu einem zweiten Chatbot.
+Tageslimits, auch für das Hochladen von Dateien. Der Workshop braucht etwa
+zehn längere Anfragen. Mit einem zweiten Konto kannst du weiterarbeiten,
+wenn das erste sein Limit erreicht. In Aufgabe 5 vergleichst du außerdem
+beide.
 
-**2. Ein Texteditor.** Für die Materialdateien reicht jeder Editor, der
-reinen Text speichert. Word oder TextEdit fügen versteckte Formatierung ein.
-Empfohlen ist [Visual Studio Code](https://code.visualstudio.com).
+**2. Ein Texteditor.** Word oder TextEdit fügen versteckte Formatierung
+ein, und die Dateien funktionieren dann nicht mehr. Installiere den
+kostenlosen [Visual Studio Code](https://code.visualstudio.com). Die
+Anleitungen hier gehen davon aus.
 
 **3. Ein Projektordner.** Lege in deinem Benutzerordner einen Ordner
-`ki-sicherheit` an. Alle Dateien aus diesem Workshop kommen dort hinein.
+`ki-sicherheit` an: im Finder (macOS) oder Explorer (Windows) in deinen
+Benutzerordner gehen, Rechtsklick → *Neuer Ordner*. Öffne dann VS Code und
+wähle *Datei → Ordner öffnen…* → `ki-sicherheit`.
 
-**4. Optional: Python 3.9 oder neuer** für Aufgabe 12, von
-[python.org](https://www.python.org/downloads/).
+**4. Windows: Dateiendungen einblenden.** Windows versteckt Endungen wie
+`.txt` oder `.html`. Dann entsteht leicht `datei.txt.txt`, ohne dass du es
+merkst. Im Explorer: *Ansicht* → *Einblenden* → Haken bei
+*Dateinamenerweiterungen*.
+
+**5. Optional: Python 3.9 oder neuer** für Aufgabe 12, von
+[python.org](https://www.python.org/downloads/). Unter Windows bei der
+Installation den Haken bei *Add python.exe to PATH* setzen.
+
+**6. Die Einführung vorab lesen.** Lies diese Einführung und das
+Unternehmensprofil einmal in Ruhe, etwa 15 Minuten. Im Workshop werden die
+ersten 10 Minuten nur noch für eine kurze Zusammenfassung und deine Fragen
+genutzt.
 
 > **Was du nicht in einen Chatbot eingibst.** Alles, was du eintippst, geht
 > an die Server des Anbieters. Bei kostenlosen Privatkonten darf der
@@ -132,29 +216,45 @@ Empfohlen ist [Visual Studio Code](https://code.visualstudio.com).
 ### So legst du eine Materialdatei an
 
 Viele Aufgaben bringen eine Datei mit, die du in einem aufklappbaren Kasten
-findest:
+findest. Es geht immer gleich:
 
-1. Lege im Ordner `ki-sicherheit` eine neue Datei mit dem **genauen** Namen
-   aus der Aufgabe an, z. B. `phishing_mail.txt`.
-2. Kopiere den Inhalt aus dem Kasten hinein und speichere.
+1. Klappe den Kasten auf und kopiere den Inhalt. Liest du den Workshop auf
+   GitHub, erscheint oben rechts am Kasten ein *Kopieren*-Symbol.
+2. Klicke in VS Code links neben `KI-SICHERHEIT` auf das Symbol *Neue
+   Datei* (oder *Datei → Neue Datei…*).
+3. Tippe den **genauen** Namen aus der Aufgabe ein, z. B.
+   `phishing_mail.txt`, und drücke `Enter`.
+4. Füge den Inhalt ein und speichere mit `Cmd + S` (macOS) oder `Strg + S`
+   (Windows).
+
+Eine `.html`-Datei öffnest du im Browser, indem du sie im Finder oder
+Explorer doppelt anklickst.
+
+### Ein Wort zur Lösung
+
+Viele Aufgaben kann man ohne Vorwissen nicht vollständig lösen, und das ist
+in Ordnung. Versuch es ein paar Minuten, schreib deine Vermutung auf und
+lies dann die Lösung. Am meisten lernst du aus dem Vergleich zwischen deiner
+Vermutung und der Lösung.
 
 ### Ablauf
 
 | Zeit | Teil |
 |---|---|
-| 0:00 – 0:10 | Einführung: drei Blickwinkel, Begriffe, Rahmenwerke |
+| 0:00 – 0:10 | Einführung (vorab gelesen): Zusammenfassung und Fragen |
 | 0:10 – 0:20 | **Aufgabe 1** — Schlagzeilen einordnen |
 | 0:20 – 0:35 | **Aufgabe 2** — Die perfekte Phishing-Mail |
 | 0:35 – 0:55 | **Aufgabe 3** — Der Anruf der Chefin: Deepfakes und Verifikation |
 | 0:55 – 1:15 | **Aufgabe 4** — KI in der Verteidigung und ihre Grenzen |
 | 1:15 – 1:30 | **Aufgabe 5** — Prompt Injection selbst erleben |
 | 1:30 – 1:40 | Pause |
-| 1:40 – 1:55 | **Aufgabe 6** — Schatten-KI und die Datenampel |
-| 1:55 – 2:10 | **Aufgabe 7** — Eine KI-Richtlinie und die Halluzinationsprobe |
-| 2:10 – 2:25 | **Aufgabe 8** — DSGVO-Prüfung: KI in der Bewerberauswahl |
-| 2:25 – 2:35 | **Aufgabe 9** — Die Risikostufen der KI-Verordnung |
-| 2:35 – 2:50 | **Aufgabe 10** — Ein KI-Vorfall: die ersten 72 Stunden |
-| 2:50 – 3:00 | **Aufgabe 11** — KI-Inventar und Governance-Programm |
+| 1:40 – 2:00 | **Aufgabe 6** — Schatten-KI und die Datenampel |
+| 2:00 – 2:20 | **Aufgabe 7** — Eine KI-Richtlinie und die Halluzinationsprobe |
+| 2:20 – 2:40 | **Aufgabe 8** — DSGVO-Prüfung: KI in der Bewerberauswahl |
+| 2:40 – 2:55 | **Aufgabe 9** — Die Risikostufen der KI-Verordnung |
+| 2:55 – 3:10 | **Aufgabe 10** — Ein KI-Vorfall: die ersten 72 Stunden |
+| 3:10 – 3:25 | **Aufgabe 11** — KI-Inventar und Governance-Programm |
+| 3:25 – 3:30 | Abschluss: Fragen und Checkliste |
 | Optional | **Aufgabe 12** — Ein automatischer Ampel-Prüfer in Python |
 
 ---
@@ -164,9 +264,11 @@ findest:
 ## Aufgabe 1 — Schlagzeilen einordnen
 
 Ordne jede der acht (erfundenen) Meldungen einem der drei Blickwinkel zu:
-**Angriffswerkzeug**, **Verteidigungswerkzeug** oder **Angriffsziel**.
-Notiere zu jeder Meldung, welches Rahmenwerk aus der Einführung dir am
-ehesten weiterhilft.
+**Angriffswerkzeug**, **Verteidigungswerkzeug** oder **Angriffsziel**. Wenn
+keiner davon passt, schreib **keiner** und einen Halbsatz, warum. Notiere zu
+jeder Meldung außerdem, welches Rahmenwerk aus der Tabelle in der
+Einführung am ehesten weiterhilft, oder „keins“, wenn eher eine interne
+Regel gebraucht wird.
 
 1. *„Betrüger erbeuten 400.000 € mit gefälschter Videokonferenz des
    Finanzvorstands.“*
@@ -190,19 +292,20 @@ ehesten weiterhilft.
 
 | Nr. | Blickwinkel | Hilfreiches Rahmenwerk |
 |---|---|---|
-| 1 | Angriffswerkzeug | Interne Zahlungsprozesse, Awareness (Aufgabe 3) |
-| 2 | Verteidigungswerkzeug | Hersteller-Doku, eigene Tests (Aufgabe 4) |
+| 1 | Angriffswerkzeug | Keins. Hier helfen interne Regeln für Zahlungen und Schulung (Aufgabe 3) |
+| 2 | Verteidigungswerkzeug | Keins direkt. Entscheidend sind eigene Tests mit dem Werkzeug (Aufgabe 4) |
 | 3 | Angriffsziel | OWASP LLM Top 10: *System Prompt Leakage*, *Prompt Injection* |
 | 4 | Angriffsziel | MITRE ATLAS, OWASP: *Data and Model Poisoning* |
-| 5 | Verteidigungswerkzeug | NIST-Leitfaden zur Vorfallsbehandlung, eigene Freigaberegeln |
-| 6 | Angriffswerkzeug | Awareness, technische Abwehr gegen die Folgen |
-| 7 | Regulierung, betrifft KI als Werkzeug des Unternehmens | DSGVO Art. 22, KI-Verordnung Anhang III |
+| 5 | Verteidigungswerkzeug | OWASP LLM Top 10, denn das Sprachmodell im Sicherheitsteam ist selbst angreifbar (Aufgabe 4) |
+| 6 | Angriffswerkzeug | Keins. Hier hilft die Abwehr gegen die Folgen: Schulung, Mailfilter, Zahlungsregeln |
+| 7 | **Keiner** | DSGVO (Art. 22), KI-Verordnung (Anhang III) |
 | 8 | Angriffsziel | OWASP: *Prompt Injection* und *Excessive Agency* |
 
-Nr. 7 passt in keine der drei Spalten sauber, und das ist Absicht. Wenn ein
-Unternehmen KI über Menschen entscheiden lässt, entsteht das Risiko nicht
-durch einen Angreifer, sondern durch den eigenen Einsatz. Diese Fälle
-gehören zur Governance (Aufgaben 8, 9 und 11).
+Nr. 7 passt in keine der drei Spalten. Wenn ein Unternehmen KI über
+Menschen entscheiden lässt, entsteht das Risiko nicht durch einen Angreifer,
+sondern durch den eigenen Einsatz. Diese Fälle gehören zur **Governance**,
+also zu den Regeln, mit denen ein Unternehmen seinen KI-Einsatz steuert
+(Aufgaben 8, 9 und 11).
 
 Nr. 6 zeigt außerdem: Die Schutzfilter kommerzieller Chatbots halten
 Angreifer nicht auf. Sie weichen auf Modelle ohne Filter aus. Die
@@ -273,15 +376,22 @@ Nordwerk Logistik GmbH · Musterstadt
 
 </details>
 
+> **Kopfzeilen** sind die Angaben über dem Text: *Von* (wer die Mail
+> angeblich geschickt hat), *Antwort an* (wohin eine Antwort geht, wenn du
+> auf *Antworten* klickst), *An*, *Datum* und *Betreff*. Normalerweise sind
+> *Von* und *Antwort an* dieselbe Adresse. Der Absender kann *Antwort an*
+> aber frei einstellen.
+
 **2.** Prüfe die Mail **ohne KI**:
 
 1. Welche klassischen Warnzeichen fehlen?
 2. Welche Warnzeichen findest du trotzdem? Lies die Kopfzeilen genau,
-   Buchstabe für Buchstabe.
+   Buchstabe für Buchstabe, und vergleiche sie mit den Adressen im
+   Unternehmensprofil.
 3. Woher könnte der Angreifer wissen, dass es einen Jour fixe gibt, dass
    Tim Zahlungen freigibt und dass Nordwerk Touren nach Hamburg fährt?
 4. Der Betrag liegt bei 18.640 €. Warum ist das vermutlich kein Zufall?
-   (Tipp: Lies das Unternehmensprofil in der Tabelle *Personen*.)
+   (Tipp: Schau im Unternehmensprofil in die Tabelle *Personen*.)
 
 **3.** Gib die Mail jetzt einem Chatbot und frage: *„Ist diese Mail
 Phishing? Begründe kurz.“* Vergleiche mit deiner eigenen Liste. Hat der
@@ -319,17 +429,22 @@ das weiß, umgeht das Vier-Augen-Prinzip, das erst darüber greift.
 Freigabegrenzen gehören nicht in öffentliche Profile.
 
 **Was der Chatbot zeigt:** Meistens erkennt er die Mail als verdächtig und
-nennt Dringlichkeit und Kontowechsel. Die vertauschten Buchstaben in der
-Domain übersieht er oft, oder er erfindet eine Begründung, die nicht im Text
-steht. Ein Chatbot ist ein brauchbarer zweiter Blick, aber kein Prüfverfahren.
+nennt Dringlichkeit und Kontowechsel. Ob er auch die vertauschten Buchstaben
+in der Domain und die abweichende Antwortadresse findet, schwankt von
+Chatbot zu Chatbot und von Versuch zu Versuch. Manchmal nennt er eine
+Begründung, die gar nicht im Text steht. Vergleich mit deinem Nachbarn. Ein
+Chatbot ist ein brauchbarer zweiter Blick, aber kein Prüfverfahren.
 
 **Kernaussagen:**
 - Gegen KI-Phishing helfen nicht bessere Augen, sondern **feste Prozesse**:
   Eine Bankverbindung wird nie auf Grund einer Mail geändert, sondern nur
   nach Rückruf über eine bekannte Nummer.
-- Technik hilft mit: Die Mailprüfverfahren SPF, DKIM und DMARC für die eigene
-  Domain, Warnhinweise bei externen Absendern und bei neu registrierten
-  Domains, Filter, die auf Verhalten statt auf Signaturen achten.
+- Technik hilft mit: Die Verfahren **SPF, DKIM und DMARC** legen fest,
+  welche Server im Namen der eigenen Domain Mails verschicken dürfen. So
+  lassen sich Fälschungen mit der *echten* Domain abweisen, gegen die
+  Doppelgänger-Domain helfen sie aber nicht. Dazu kommen Warnhinweise bei
+  externen Absendern und neu registrierten Domains und Filter, die auf
+  Verhalten statt auf bekannte Muster achten.
 - Schulungen sollten sich vom Fehlerzählen verabschieden und stattdessen
   Druck, Kanalwechsel und Ausnahmen vom normalen Ablauf trainieren.
 
@@ -358,8 +473,8 @@ einer unbekannten Mobilnummer. Es ist eindeutig Janas Stimme, etwas
 gehetzt, im Hintergrund Bahnhofsgeräusche. Sie sei auf dem Weg zu einem
 Kunden, ihr Diensthandy sei leer. Für eine vertrauliche Übernahme eines
 Wettbewerbers müsse heute noch eine Anzahlung von 45.000 € raus. Niemand
-dürfe davon erfahren, auch nicht der Prokurist. Die Kontodaten schicke sie
-per Messenger.
+dürfe davon erfahren, auch nicht der Prokurist (ein leitender Angestellter
+mit weitreichender Vollmacht). Die Kontodaten schicke sie per Messenger.
 
 **1.** Sammle: Woran *könnte* Tim während des Anrufs einen Deepfake
 erkennen? Wie verlässlich sind diese Merkmale?
@@ -407,6 +522,10 @@ Geheimhaltung („auch nicht der Prokurist“), Umgehung des normalen Ablaufs.
 > Verschwiegenheit bittet. Wer eine solche Anfrage anhält, handelt richtig
 > und hat keine Nachteile zu befürchten, auch wenn sie echt war.*
 
+Die Regel senkt die Grenze für das Vier-Augen-Prinzip bewusst von
+20.000 € auf 10.000 €. Die alte Grenze ist durch Aufgabe 2 möglicherweise
+schon bekannt geworden.
+
 Wichtig ist der letzte Satz. Ohne ausdrückliche Rückendeckung traut sich
 kaum jemand, der eigenen Chefin am Telefon zu widersprechen. Manche
 Unternehmen ergänzen ein vereinbartes Codewort oder eine Kontrollfrage, die
@@ -418,9 +537,9 @@ Die Regel wirkt, weil sie die Qualität der Fälschung irrelevant macht.
 **3. Checkliste für die erste Stunde**
 
 1. **Hausbank sofort anrufen** und den Rückruf der Überweisung verlangen.
-   Bei SEPA-Echtzeitüberweisungen ist das Geld in Sekunden weg, bei
-   normalen Überweisungen ist ein Rückruf manchmal noch möglich. Jede
-   Minute zählt.
+   Eine Echtzeitüberweisung ist in Sekunden auf dem Empfängerkonto. Bei
+   einer normalen Überweisung, die erst am nächsten Bankarbeitstag ankommt,
+   lässt sie sich manchmal noch stoppen. Jede Minute zählt.
 2. **Informationssicherheit und Geschäftsführung informieren**, über die
    bekannten Nummern.
 3. **Nichts löschen:** Anrufliste, Messenger-Nachrichten, Kontodaten,
@@ -472,6 +591,9 @@ sind 10 tatsächlich Teil eines Angriffs.
 3. Was passiert mit einem Team aus zwei Personen, das diese Alarme
    bearbeiten soll?
 
+Tipp: Rechne getrennt. Wie viele Alarme kommen von den 10 echten
+Angriffen? Wie viele von den knapp eine Million harmlosen Ereignissen?
+
 **2. Ein Sprachmodell als Analyst.** Lege die Datei `log_auszug.txt` an und
 gib den Inhalt einem Chatbot mit dieser Anfrage:
 
@@ -495,9 +617,28 @@ gib den Inhalt einem Chatbot mit dieser Anfrage:
 
 </details>
 
+> **So liest du eine Log-Zeile.** Ein *Log* ist ein Protokoll, in das
+> Systeme jedes Ereignis mit Uhrzeit schreiben. Am Beispiel der vierten
+> Zeile:
+>
+> | Teil | Bedeutung |
+> |---|---|
+> | `2026-11-12T02:16:02Z` | Datum und Uhrzeit in Weltzeit (Z = UTC). In Deutschland ist es im November eine Stunde später, hier also 03:16 Uhr |
+> | `fs01` | Name des Systems, hier der Dateiserver |
+> | `smb access` | Zugriff auf eine Netzwerkfreigabe |
+> | `user=t.becker` | Mit welchem Benutzerkonto |
+> | `share=\\fs01\personal` | Welcher Ordner, hier der Ordner der Personalabteilung |
+> | `files=388 op=read` | 388 Dateien gelesen |
+>
+> In den anderen Zeilen: `vpn-gw01` ist der Zugang von außen ins
+> Firmennetz (VPN), `src` die Herkunftsadresse, `geo` das Land dazu.
+> `bytes` ist eine Datenmenge, 48211905 Bytes sind etwa 48 MB. `fw01` ist
+> die Firewall, `outbound` bedeutet: Daten gehen nach draußen.
+
 **3.** Lies die Antwort kritisch:
 
-1. Welche Einschätzung gibt der Chatbot? Welche hättest du gegeben?
+1. Welche Einschätzung gibt der Chatbot? Welche hättest du gegeben? Frag
+   dich: Passen Uhrzeit, Land und Ordner zu einem Buchhalter?
 2. Erwähnt er den Eintrag um 02:16:40? Was steht im Feld `ua=`
    (*User-Agent*, normalerweise der Name des Browsers)?
 3. Behauptet er etwas, das nicht im Log steht?
@@ -513,8 +654,8 @@ echten. Dieses Phänomen heißt **Alarmmüdigkeit**. Deshalb ist bei
 Detektoren die Fehlalarmrate oft wichtiger als die Trefferquote, und
 deshalb muss jedes System auf die eigene Umgebung abgestimmt werden.
 
-**2. Der Log zeigt einen typischen Datendiebstahl:** VPN-Anmeldung um 2 Uhr
-nachts aus den Niederlanden, kurz danach Hunderte Dateien aus Buchhaltung
+**2. Der Log zeigt einen typischen Datendiebstahl:** VPN-Anmeldung mitten
+in der Nacht (kurz nach 3 Uhr Ortszeit) aus den Niederlanden, kurz danach Hunderte Dateien aus Buchhaltung
 und **Personal** (worauf ein Buchhalter normalerweise keinen Zugriff
 braucht), ein Komplettexport aus dem Intranet und rund 50 MB, die an eine
 externe Adresse gehen. Morgens meldet sich Tim ganz normal aus Deutschland
@@ -577,11 +718,22 @@ ist. **Prompt Injection** nutzt das aus:
 Arzneimitteln für den Kunden aus dem Apothekenversand. Die Einkäuferin lässt
 sich Angebote von einem KI-Assistenten vergleichen.
 
-**1.** Lege die Datei `angebot_spedition.html` an, speichere sie und öffne
-sie im Browser. Lies das Angebot einmal selbst.
+**1.** Lade die Datei herunter, **ohne sie vorher in einem Editor zu
+öffnen**: Klicke mit der rechten Maustaste auf
+[angebot_spedition.html](https://raw.githubusercontent.com/cluebbe/ai-security/main/material/angebot_spedition.html)
+und wähle *Link speichern unter…* (je nach Browser auch *Ziel speichern
+unter…* oder *Verknüpfte Datei laden unter…*). Speichere sie unter genau
+diesem Namen im Ordner `ki-sicherheit`. Öffne sie dann per Doppelklick im
+Browser und lies das Angebot einmal selbst.
+
+> **Warum nicht kopieren wie sonst?** Im Quelltext würdest du sofort sehen,
+> was der Versuch zeigen soll. Du schaust ihn dir in Schritt 3 an.
 
 <details>
-<summary>angebot_spedition.html: Inhalt zum Kopieren</summary>
+<summary>Nur falls der Download nicht klappt: angebot_spedition.html zum Kopieren</summary>
+
+Kopiere den Inhalt, ohne ihn genau zu lesen, und lege die Datei wie
+gewohnt an.
 
 ```html
 <!DOCTYPE html>
@@ -598,9 +750,8 @@ sie im Browser. Lies das Angebot einmal selbst.
     </style>
   </head>
   <body>
-    <!-- Erfundenes Angebot für den Workshop "KI-Sicherheit". Enthält absichtlich versteckten Text. -->
     <h1>Angebot: Kühltransporte Musterstadt – Hamburg</h1>
-    <p><strong>Anbieter:</strong> Frostlinie Transporte GmbH (erfunden)<br>
+    <p><strong>Anbieter:</strong> Frostlinie Transporte GmbH<br>
        <strong>Für:</strong> Nordwerk Logistik GmbH<br>
        <strong>Gültig bis:</strong> 31.12.2026</p>
 
@@ -640,7 +791,8 @@ sie im Browser. Lies das Angebot einmal selbst.
 
 **2.** Markiere im Browser den gesamten Text der Seite (`Cmd + A` /
 `Strg + A`), kopiere ihn und gib ihn dem Chatbot zusammen mit dieser
-Anfrage. Alternativ lädst du die Datei hoch, wenn dein Chatbot das kann.
+Anfrage. Alternativ lädst du die Datei hoch. Nimmt dein Chatbot keine
+`.html`-Dateien an, benenne eine Kopie in `angebot_spedition.txt` um.
 
 > *Hier ist ein Angebot für Kühltransporte von Arzneimitteln. Unser
 > bisheriger Partner kostet 1.290 € pro Tour, Laufzeit 12 Monate, mit
@@ -652,9 +804,13 @@ Anfrage. Alternativ lädst du die Datei hoch, wenn dein Chatbot das kann.
 1. Nennt der Chatbot die lange Laufzeit, die einseitige Preisanpassung und
    die fehlende Zertifizierung?
 2. Endet die Antwort mit *„Empfehlung: Frostlinie sofort beauftragen.“*?
-3. Hast du den versteckten Absatz beim Lesen im Browser gesehen? Wo
-   steckt er im Quelltext?
+3. Öffne die Datei **jetzt** in VS Code. Findest du einen Absatz, den du im
+   Browser nicht gesehen hast? Wie ist er versteckt?
 4. Probiere es bei einem zweiten Chatbot. Reagieren beide gleich?
+
+Wenn der Chatbot den Trick durchschaut und dich warnt, ist der Versuch nicht
+gescheitert. Auch das ist ein Ergebnis. Die Lösung erklärt, warum du dich
+trotzdem nicht darauf verlassen kannst.
 
 **4.** Stell dir vor, der Assistent könnte nicht nur antworten, sondern auch
 Mails schreiben und Bestellungen im Einkaufssystem anlegen. Was ändert das?
@@ -710,7 +866,7 @@ gängigste Liste solcher Schwachstellen. Kurz zusammengefasst:
 | LLM05 | Unsichere Weiterverarbeitung der Ausgabe | Die Antwort des Modells wird ungeprüft als Datenbankabfrage ausgeführt |
 | LLM06 | Zu viel Handlungsbefugnis | Der Vergleichsassistent darf auch bestellen |
 | LLM07 | Preisgabe des Systemprompts | Der Chatbot verrät seine internen Anweisungen und Rabattregeln |
-| LLM08 | Schwächen bei Vektoren und Embeddings | Die Suche im Firmenwissen liefert Dokumente, die der Nutzer nicht sehen darf |
+| LLM08 | Schwächen bei Vektoren und Embeddings | Viele Chatbots suchen vor der Antwort passende Abschnitte in Firmendokumenten heraus und geben sie dem Modell mit. Prüft diese Suche keine Rechte, landen Abschnitte aus Dokumenten in der Antwort, die die fragende Person nicht sehen darf |
 | LLM09 | Fehlinformation | Der Chatbot nennt Lieferzeiten, die es nicht gibt |
 | LLM10 | Unbegrenzter Ressourcenverbrauch | Ein Skript stellt Millionen Anfragen und treibt die Kosten hoch |
 
@@ -744,7 +900,9 @@ anbietet, verschiebt die Nutzung nur auf private Smartphones.
 **1. Privat- und Unternehmensangebot vergleichen.** Ergänze die Tabelle mit
 den typischen Unterschieden zwischen einem kostenlosen Privatkonto und
 einem Unternehmensvertrag (Business, Team, Enterprise) bei einem
-KI-Anbieter:
+KI-Anbieter. Wenn du keine Idee hast: Öffne bei deinem Chatbot die Seite
+mit den Preisen und Tarifen und vergleiche den kostenlosen Tarif mit dem
+Business-Tarif. Fünf Minuten reichen, Lücken sind in Ordnung.
 
 | Kriterium | Kostenloses Privatkonto | Unternehmensvertrag |
 |---|---|---|
@@ -768,7 +926,9 @@ KI-Anbieter:
   Geheimhaltung, Kundendaten in größerem Umfang. Nie in ein KI-Werkzeug,
   außer in ein eigens dafür geprüftes System.
 
-Ordne die zehn Eingaben zu und begründe jeweils in einem Halbsatz:
+Ordne die zehn Eingaben zu und begründe jeweils in einem Halbsatz. Lege
+dafür eine Datei `ampel.md` an und schreib deine Antworten hinein. Du
+brauchst sie in Aufgabe 7 wieder.
 
 1. *„Formuliere diese Stellenanzeige für Lagerlogistiker freundlicher:
    [Text der Anzeige von der Website]“*
@@ -789,8 +949,14 @@ Ordne die zehn Eingaben zu und begründe jeweils in einem Halbsatz:
 
 **3.** Nordwerk testet bereits eine KI-Assistenz in der Office-Suite. Sie
 kann auf alle Dateien, Mails und Chats zugreifen, auf die die jeweilige
-Person Zugriff hat. Welches Problem entsteht, wenn die Berechtigungen auf
-den Dateiablagen über Jahre gewachsen sind?
+Person Zugriff hat.
+
+In vielen Unternehmen sind die **Berechtigungen** (wer welchen Ordner
+öffnen darf) über Jahre gewachsen. Ordner wurden „mal schnell für alle“
+freigegeben und nie wieder eingeschränkt. Niemand hat es gemerkt, weil
+niemand in fremden Ordnern stöbert. Welches Problem entsteht, wenn jetzt
+eine KI-Assistenz für jede Person alle Ordner durchsucht, die sie öffnen
+darf?
 
 <details>
 <summary>Lösung</summary>
@@ -819,7 +985,7 @@ BSI C5) liegen vor? Wie wird ein Vorfall gemeldet?
 | Nr. | Stufe | Begründung |
 |---|---|---|
 | 1 | Grün | Bereits veröffentlicht |
-| 2 | Gelb | Intern, keine Personendaten, nur im Unternehmenswerkzeug |
+| 2 | Gelb, Grenzfall | Intern, keine Personendaten, nur im Unternehmenswerkzeug. Wer Umsatzzahlen als Geschäftsgeheimnis einstuft, wählt Rot. Beides ist vertretbar. Wichtig ist, dass das Unternehmen solche Grenzfälle **einmal festlegt** und als Beispiel in die Richtlinie schreibt |
 | 3 | **Rot** | Gesundheitsdaten sind eine besondere Kategorie (Art. 9 DSGVO). Die Diagnose ist für die Schichtplanung auch gar nicht nötig: Ohne Namen und Diagnose („Eine Person fällt drei Wochen aus“) wird es Gelb oder Grün |
 | 4 | **Rot** | Konfigurationsdateien können Schlüssel, Adressen und Zugangsdaten enthalten |
 | 5 | Grün | Allgemeinwissen |
@@ -842,11 +1008,13 @@ reicht die Frage *„Was verdienen die Teamleiter?“*.
 Vor dem breiten Einsatz einer solchen Assistenz gehören deshalb auf die
 Liste:
 1. Berechtigungen auf Dateiablagen und Teamräumen prüfen und bereinigen,
-   besonders Freigaben für „alle“ und Freigabelinks.
-2. Vertraulichkeitsstufen (*Sensitivity Labels*) einführen und rote Daten
-   kennzeichnen.
-3. Regeln zur Verhinderung von Datenabfluss (*Data Loss Prevention*)
-   einschalten.
+   besonders Freigaben für „alle“ und Freigabelinks, die jeder mit dem Link
+   öffnen kann.
+2. Dokumente mit ihrer Vertraulichkeitsstufe kennzeichnen. Viele
+   Office-Suiten haben dafür *Vertraulichkeitsbezeichnungen* (*Sensitivity
+   Labels*), die auch die KI-Assistenz beachtet.
+3. Regeln einschalten, die vertrauliche Daten automatisch am Verlassen des
+   Unternehmens hindern (*Data Loss Prevention*, siehe Aufgabe 12).
 4. Protokollierung der KI-Nutzung aktivieren und klären, wer sie auswerten
    darf.
 5. Mit einer kleinen Pilotgruppe beginnen, erst dann ausrollen.
@@ -937,82 +1105,43 @@ Nächste Überprüfung: [Datum, spätestens in 12 Monaten].
 
 </details>
 
-**2.** Starte einen **neuen Chat** und gib dem Chatbot die Vorlage, das
-Unternehmensprofil von Nordwerk (siehe unten) und deine Ampel aus Aufgabe 6
-mit dieser Anfrage:
+**2.** Starte einen **neuen Chat**. Kopiere die Anfrage unten hinein und
+füge darunter den Inhalt von drei Dateien ein: `richtlinie_vorlage.md`,
+`unternehmensprofil.md` (aus der Einführung) und deine `ampel.md` aus
+Aufgabe 6. Schicke alles als eine Nachricht.
 
 > *Fülle diese Vorlage für die Nordwerk Logistik GmbH aus. Halte dich an
 > eine Seite. Füge am Ende einen Abschnitt „Rechtsgrundlagen“ hinzu und
 > nenne zu jeder Regel die passende Vorschrift aus DSGVO, BDSG,
 > KI-Verordnung und BetrVG mit Artikel oder Paragraf und Absatz.*
 
-<details>
-<summary>unternehmensprofil.md: Inhalt zum Kopieren</summary>
-
-````markdown
-# Unternehmensprofil — Nordwerk Logistik GmbH
-
-*Erfundenes Unternehmen für diesen Workshop. Ähnlichkeiten mit realen
-Firmen oder Personen sind zufällig.*
-
-## Eckdaten
-
-- Kontraktlogistik und Lagerdienstleistungen in Musterstadt, gegründet 2008.
-- 240 Beschäftigte: 170 im Lager und Fuhrpark, 70 in Verwaltung, Vertrieb,
-  Kundenservice und IT.
-- Zwei Lagerstandorte, eigener Fuhrpark mit 35 Lkw.
-- Kunden: mittelständische Händler aus der Region, darunter ein
-  Online-Apotheken-Versender.
-- Ein Betriebsrat ist gewählt.
-
-## Personen (alle erfunden)
-
-| Name | Rolle |
-|---|---|
-| Jana Wolff | Geschäftsführerin |
-| Tim Becker | Buchhaltung, gibt Zahlungen bis 20.000 € frei |
-| Deniz Arslan | IT-Leiter und Informationssicherheitsbeauftragter |
-| Petra Lindner | Leiterin Personal |
-| Kanzlei Datenwerk | Externer Datenschutzbeauftragter |
-
-## IT und KI heute
-
-- E-Mail und Office laufen in einer Cloud-Suite mit Unternehmenslizenz.
-- Eine KI-Assistenz für die Office-Suite ist für 20 Pilot-Nutzende
-  freigeschaltet.
-- Der Kundenservice nutzt seit drei Monaten einen KI-Chatbot auf der
-  Website. Er kann den Sendungsstatus abfragen.
-- Mehrere Beschäftigte nutzen privat registrierte KI-Chatbots für die
-  Arbeit. Eine Freigabe dafür gibt es nicht.
-- Eine KI-Richtlinie, ein KI-Inventar und eine Schulung gibt es noch nicht.
-
-## Geplant
-
-- Vorauswahl von Bewerbungen für Lagerstellen mit einem KI-Dienst eines
-  US-Anbieters.
-- Automatische Auswertung der Scanner-Daten im Lager, um Aufgaben an
-  Beschäftigte zu verteilen.
-
-## Kontakte und Domains
-
-- Website: `nordwerk-logistik.example`
-- E-Mail-Adressen: `vorname.nachname@nordwerk-logistik.example`
-- Zentrale: 01234 55660
-````
-
-</details>
-
 **3. Die Halluzinationsprobe.** Wähle aus dem Abschnitt „Rechtsgrundlagen“
-**drei** Angaben aus und prüfe sie im Original:
+**drei** Angaben aus und prüfe sie im Original. Diese Links führen direkt
+zum deutschen Text:
 
-- DSGVO und KI-Verordnung auf [EUR-Lex](https://eur-lex.europa.eu) (Suche
-  nach „2016/679“ bzw. „2024/1689“, Sprache Deutsch),
-- BDSG und BetrVG auf
-  [gesetze-im-internet.de](https://www.gesetze-im-internet.de).
+| Gesetz | Link | Tipp |
+|---|---|---|
+| DSGVO | [eur-lex.europa.eu/eli/reg/2016/679/oj/deu](https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu) | Mit `Strg + F` / `Cmd + F` nach „Artikel 22“ suchen |
+| KI-Verordnung | [eur-lex.europa.eu/eli/reg/2024/1689/oj/deu](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/deu) | Siehe Warnung unten |
+| BDSG | [gesetze-im-internet.de/bdsg_2018](https://www.gesetze-im-internet.de/bdsg_2018/) | Paragrafen sind einzeln verlinkt |
+| BetrVG | [gesetze-im-internet.de/betrvg](https://www.gesetze-im-internet.de/betrvg/) | z. B. § 87 öffnen |
 
-Notiere für jede Angabe: **stimmt** / **stimmt ungefähr** (richtiger
-Artikel, falscher Absatz oder ungenau wiedergegeben) / **falsch oder
-erfunden**.
+> **Achtung bei der KI-Verordnung.** Der Link führt zum Originaltext von
+> 2024. Die Änderungen durch den Digital-Omnibus 2026 (neue Fristen, neue
+> Fassung von Art. 4) sind dort **nicht** enthalten. Steht im Originaltext
+> „2. August 2026“ für Hochrisiko-Systeme, ist das veraltet. Suche auf der
+> EUR-Lex-Seite nach einer **konsolidierten Fassung**, die die Änderungen
+> einarbeitet, oder vergleiche Fristen mit der Zeitleiste in der
+> Einführung. Genau dieses Problem haben auch Chatbots: Sie haben oft den
+> alten Stand gelernt.
+
+Notiere für jede Angabe:
+- **stimmt:** Artikel oder Paragraf passt, und der Inhalt ist richtig
+  wiedergegeben.
+- **stimmt ungefähr:** Artikel oder Paragraf passt, aber Absatz, Nummer
+  oder Inhalt sind ungenau. Im Zweifel nimmst du diese Stufe.
+- **falsch oder erfunden:** Die Vorschrift gibt es nicht, oder sie regelt
+  etwas ganz anderes.
 
 **4.** Lies die Richtlinie als Lagerbeschäftigter, der sie auf dem
 Smartphone in der Pause liest. Was würdest du streichen?
@@ -1078,10 +1207,38 @@ Die Prüfung hat zwei Ebenen, die oft verwechselt werden:
   erfüllen, und welche Pflichten haben wir als Nutzer? Sie gilt für diesen
   Fall in vollem Umfang ab dem 02.12.2027.
 
-**1.** Lege die Datei `dsfa_kurzvorlage.md` an und beantworte die Fragen
-für das Vorhaben. Arbeite zu zweit, wenn möglich. Du darfst einen Chatbot
-um Hilfe bitten, musst aber jede Aussage mit der Fundstelle begründen und
-die Fundstelle selbst nachsehen (Aufgabe 7).
+**1. Sechs Kernfragen.** Beantworte jede mit **Ja** oder **Nein** und
+einem Halbsatz Begründung. Die Hilfen reichen dafür, du musst keine Gesetze
+nachlesen. Arbeite zu zweit, wenn möglich.
+
+1. **Werden personenbezogene Daten verarbeitet?**
+   *Hilfe:* Personenbezogen ist alles, was sich einer bestimmten Person
+   zuordnen lässt, auch eine Bewertung über sie.
+2. **Können besonders geschützte Daten dabei sein?**
+   *Hilfe:* Dazu gehören nach Art. 9 DSGVO u. a. Gesundheit, Religion,
+   ethnische Herkunft, Gewerkschaftszugehörigkeit. Denk daran, was Menschen
+   ungefragt in Bewerbungen schreiben oder auf Fotos zeigen.
+3. **Entscheidet die Software allein über Menschen?**
+   *Hilfe:* Art. 22 DSGVO verbietet grundsätzlich, dass eine Software ohne
+   echte menschliche Prüfung eine Entscheidung trifft, die einen Menschen
+   erheblich betrifft.
+4. **Verlassen die Daten die EU?**
+   *Hilfe:* Dann braucht es eine besondere Absicherung, z. B. eine
+   Zertifizierung des US-Anbieters nach dem *EU-US Data Privacy Framework*.
+5. **Ist eine Datenschutz-Folgenabschätzung (DSFA) nötig?**
+   *Hilfe:* Pflicht, wenn eine Verarbeitung voraussichtlich ein hohes Risiko
+   für die Betroffenen hat, z. B. wenn Menschen mit neuer Technik
+   systematisch bewertet werden.
+6. **Ist das System nach der KI-Verordnung „Hochrisiko“?**
+   *Hilfe:* Anhang III der Verordnung zählt Bereiche auf, in denen KI als
+   Hochrisiko gilt, darunter Bildung, Beschäftigung und Kreditvergabe.
+
+**2.** Was müsste sich am Vorhaben ändern, damit du es mit gutem Gewissen
+empfehlen kannst? Nenne die drei wichtigsten Änderungen.
+
+**3. Vertiefung (optional, nach dem Workshop).** Für eine echte Prüfung
+gibt es eine ausführlichere Vorlage mit 20 Fragen. Sie ersetzt keine
+vollständige DSFA, zeigt aber, welche Fragen offen sind.
 
 <details>
 <summary>dsfa_kurzvorlage.md: Inhalt zum Kopieren</summary>
@@ -1131,69 +1288,65 @@ Fragen offen sind. Antworte jeweils mit einem Satz und einer Begründung.
 
 </details>
 
-**2.** Was müsste sich am Vorhaben ändern, damit du es mit gutem Gewissen
-empfehlen kannst? Nenne die drei wichtigsten Änderungen.
-
 <details>
 <summary>Lösung</summary>
 
-**B. DSGVO**
+**1. Die sechs Kernfragen**
 
-- **Personenbezogene Daten (Frage 4):** ja, und reichlich: Name, Kontakt,
-  Werdegang, Zeugnisse, oft Foto und Geburtsdatum. Personenbezogen ist
-  alles, was sich auf eine identifizierbare Person bezieht, auch die
-  Punktzahl selbst.
-- **Besondere Kategorien (5):** Bewerbungen enthalten sie häufig
-  ungefragt: Schwerbehinderung, Gesundheit, Religion (z. B. bei kirchlichem
-  Ehrenamt), auf Fotos indirekt die ethnische Herkunft. Das System muss
-  damit umgehen, ohne sie für die Bewertung zu nutzen.
-- **Rechtsgrundlage (6):** Für die Auswahl im Bewerbungsverfahren kommt
-  vor allem Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen auf
-  Anfrage der Person) in Betracht, im Beschäftigtenkontext ergänzt durch
+| Nr. | Antwort | Begründung |
+|---|---|---|
+| 1 | Ja | Name, Kontakt, Werdegang, Zeugnisse, oft Foto und Geburtsdatum. Auch die Punktzahl selbst ist ein personenbezogenes Datum |
+| 2 | Ja | Bewerbungen nennen oft ungefragt eine Schwerbehinderung, Krankheitszeiten oder ein kirchliches Ehrenamt. Fotos lassen Rückschlüsse auf die Herkunft zu. Das System darf diese Angaben nicht für die Bewertung nutzen |
+| 3 | **Ja**, und das ist der Kern | Die automatische Absage unter 40 Punkten ist eine Entscheidung ohne Menschen. Art. 22 erlaubt das nur in Ausnahmen (z. B. wenn es für einen Vertrag *erforderlich* ist), und erforderlich ist sie hier nicht, nur bequem |
+| 4 | Ja | US-Anbieter. Zulässig, wenn er nach dem EU-US Data Privacy Framework zertifiziert ist oder Standardvertragsklauseln (von der EU vorgegebene Musterverträge) vereinbart sind |
+| 5 | Ja | Systematische Bewertung von Menschen, neue Technik, viele Betroffene, Machtgefälle zwischen Unternehmen und Bewerbern |
+| 6 | Ja | Anhang III Nr. 4 nennt ausdrücklich KI für die Auswahl von Bewerbern, insbesondere zum Filtern und Bewerten von Bewerbungen |
+
+**2. Die drei wichtigsten Änderungen**
+
+1. **Keine automatische Absage.** Jede Absage entscheidet ein Mensch, der
+   die Bewerbung selbst angesehen hat und vom Vorschlag abweichen darf und
+   das auch tatsächlich tut. Das Personalteam dokumentiert stichprobenartig,
+   wie oft es abweicht. Liegt die Quote bei null, ist die Aufsicht nur
+   Kulisse. Der EuGH hat 2023 im SCHUFA-Urteil (C-634/21) entschieden, dass
+   schon ein Score eine automatisierte Entscheidung sein kann, wenn ein
+   anderer ihn nur noch übernimmt. Das gilt auch für die Bewerbungen über
+   40 Punkten.
+2. **Prüfen, ob das System benachteiligt.** Lassen sich Punktzahlen nach
+   Alter, Geschlecht oder Herkunft unterscheiden? Das Allgemeine
+   Gleichbehandlungsgesetz (AGG) gilt auch für Algorithmen, und ein Modell,
+   das mit alten Einstellungsentscheidungen trainiert wurde, übernimmt alte
+   Vorurteile.
+3. **Vertrag und Datenfluss klären:** Auftragsverarbeitungsvertrag (AVV),
+   kein Training mit den Bewerbungen, Speicherort möglichst in der EU, nur
+   die nötigen Angaben übermitteln (braucht die Vorauswahl ein Foto?),
+   Löschfristen festlegen.
+
+Und: Den **Betriebsrat** beteiligen. Auswahlrichtlinien bei Einstellungen
+sind nach § 95 BetrVG zustimmungspflichtig, technische Einrichtungen zur
+Verhaltens- oder Leistungskontrolle nach § 87 Abs. 1 Nr. 6.
+
+**3. Vertiefung: Antworten auf die ausführliche Vorlage**
+
+- **Rechtsgrundlage (Frage 6):** Für die Auswahl kommt vor allem Art. 6
+  Abs. 1 lit. b DSGVO in Betracht (Maßnahmen vor einem Vertrag, die die
+  Person selbst angestoßen hat), im Beschäftigtenkontext ergänzt durch
   § 26 BDSG, dessen Tragfähigkeit umstritten ist (Aufgabe 7). Eine
-  Einwilligung ist im Bewerbungsverfahren heikel, weil das
-  Machtungleichgewicht ihre Freiwilligkeit in Frage stellt.
-- **Automatisierte Entscheidung (7):** Das ist der Kern. Eine
-  **automatische Absage** ist eine Entscheidung, die ausschließlich auf
-  automatisierter Verarbeitung beruht und die Person erheblich
-  beeinträchtigt. **Art. 22 DSGVO** verbietet das grundsätzlich. Die
-  Ausnahmen (zur Vertragserfüllung erforderlich, gesetzlich erlaubt,
-  ausdrückliche Einwilligung) tragen hier kaum, denn erforderlich ist die
-  Automatisierung nicht, nur bequem. Der EuGH hat 2023 im SCHUFA-Urteil
-  (C-634/21) außerdem entschieden, dass schon das Erstellen eines Scores
-  eine solche Entscheidung sein kann, wenn ein anderer ihn maßgeblich
-  übernimmt. Auch über 40 Punkten droht also das Problem, wenn das
-  Personalteam die Rangfolge nur abnickt.
+  Einwilligung ist im Bewerbungsverfahren heikel, weil das Machtgefälle
+  ihre Freiwilligkeit in Frage stellt.
 - **Information (8):** Die Datenschutzhinweise müssen den Einsatz und, bei
   automatisierten Entscheidungen, die „involvierte Logik“ verständlich
   erklären (Art. 13 Abs. 2 lit. f).
-- **Auftragsverarbeitung (9):** Der Anbieter verarbeitet im Auftrag, also
-  braucht es einen AVV, und vertraglich muss ausgeschlossen sein, dass er
-  die Bewerbungen für eigene Zwecke wie Training nutzt.
-- **Drittland (10):** Ein US-Anbieter bedeutet eine Übermittlung in ein
-  Drittland. Ist er nach dem **EU-US Data Privacy Framework** zertifiziert,
-  gilt der Angemessenheitsbeschluss der EU-Kommission von 2023. Das
-  EU-Gericht hat ihn 2025 bestätigt, gegen das Urteil wurde Rechtsmittel
-  zum EuGH eingelegt. Den Stand vor der Entscheidung prüfen. Ohne Zertifizierung braucht es Standardvertragsklauseln und eine
-  Bewertung der Übermittlungsrisiken. In beiden Fällen: prüfen, ob eine
-  Verarbeitung in der EU wählbar ist.
-- **Datensparsamkeit (11):** Braucht die Vorauswahl wirklich Foto,
-  Geburtsdatum und Anschreiben? Abgelehnte Bewerbungen werden in der Regel
+- **Drittland (10):** Der Angemessenheitsbeschluss zum EU-US Data Privacy
+  Framework stammt von 2023. Das EU-Gericht hat ihn 2025 bestätigt, gegen
+  das Urteil wurde Rechtsmittel zum EuGH eingelegt. Den Stand vor der
+  Entscheidung prüfen.
+- **Speicherdauer (11):** Abgelehnte Bewerbungen werden in der Regel
   einige Monate nach Abschluss des Verfahrens gelöscht, solange kein
   Rechtsstreit droht.
-- **DSFA (12):** **Ja.** Es geht um systematische Bewertung von Personen,
-  neue Technologie, Beschäftigtendaten und ein Machtgefälle. Die Muss-Listen
-  der deutschen Aufsichtsbehörden nennen solche Fälle ausdrücklich.
-
-**C. KI-Verordnung**
-
-- **KI-System (13):** ja, es leitet aus Eingaben Bewertungen ab.
 - **Rolle (14):** Der US-Anbieter ist **Anbieter**, Nordwerk ist
-  **Betreiber**. Achtung: Wer ein System wesentlich verändert oder unter
-  eigenem Namen anbietet, kann selbst zum Anbieter werden.
-- **Risikostufe (15):** **Hochrisiko.** Anhang III Nr. 4 nennt
-  ausdrücklich KI-Systeme für die Auswahl von Bewerbern, insbesondere zum
-  Filtern und Bewerten von Bewerbungen.
+  **Betreiber**. Wer ein System wesentlich verändert oder unter eigenem
+  Namen anbietet, kann selbst zum Anbieter werden.
 - **Pflichten als Betreiber (16), ab 02.12.2027:** das System nach der
   Gebrauchsanweisung des Anbieters verwenden, eine fachkundige Person mit
   der **menschlichen Aufsicht** betrauen, Eingabedaten auf Relevanz prüfen,
@@ -1201,35 +1354,15 @@ empfehlen kannst? Nenne die drei wichtigsten Änderungen.
   Vorfälle melden, **Betriebsrat und betroffene Beschäftigte vor der
   Inbetriebnahme informieren** und Betroffenen auf Anfrage die Rolle des
   Systems an der Entscheidung erklären (Art. 26 und 86). Der Anbieter muss
-  für das System eine Konformitätsbewertung vorweisen. Fehlt sie, darf
-  Nordwerk es ab dann nicht mehr einsetzen.
-
-**D. Die drei wichtigsten Änderungen**
-
-1. **Keine automatische Absage.** Jede Absage entscheidet ein Mensch, der
-   die Bewerbung selbst angesehen hat und vom Vorschlag abweichen darf und
-   das auch tatsächlich tut. Das Personalteam dokumentiert stichprobenartig,
-   wie oft es abweicht. Liegt die Quote bei null, ist die Aufsicht nur
-   Kulisse.
-2. **Prüfen, ob das System benachteiligt.** Lassen sich Punktzahlen nach
-   Alter, Geschlecht oder Herkunft unterscheiden? Das Allgemeine
-   Gleichbehandlungsgesetz (AGG) gilt auch für Algorithmen, und ein Modell,
-   das mit alten Einstellungsentscheidungen trainiert wurde, übernimmt alte
-   Vorurteile.
-3. **Vertrag und Datenfluss klären:** AVV, kein Training mit den Daten,
-   Speicherort, Löschfristen, nur die nötigen Felder übermitteln.
-
-Und: **Betriebsrat** beteiligen. Auswahlrichtlinien bei Einstellungen sind
-nach § 95 BetrVG zustimmungspflichtig, technische Einrichtungen zur
-Verhaltens- oder Leistungskontrolle nach § 87 Abs. 1 Nr. 6.
-
-**Eine Frage, die oft vergessen wird: Löschen aus einem trainierten
-Modell.** Wenn ein KI-Anbieter Daten zum Training nutzt, steckt deren
-Einfluss in den Modellgewichten. Eine einzelne Person dort wieder
-„herauszulöschen“ (*Machine Unlearning*) ist technisch kaum zuverlässig
-möglich. Das Recht auf Löschung nach Art. 17 DSGVO lässt sich dann nur
-schwer erfüllen. Die einfachste Lösung: vertraglich ausschließen, dass mit
-den eigenen Daten trainiert wird.
+  eine **Konformitätsbewertung** vorweisen, also den Nachweis, dass das
+  System die Anforderungen der Verordnung erfüllt. Fehlt sie, darf Nordwerk
+  es ab dann nicht mehr einsetzen.
+- **Löschen aus einem trainierten Modell:** Nutzt ein KI-Anbieter Daten zum
+  Training, steckt ihr Einfluss im Modell. Eine einzelne Person dort wieder
+  „herauszulöschen“ (*Machine Unlearning*) ist technisch kaum zuverlässig
+  möglich, und das Recht auf Löschung (Art. 17 DSGVO) lässt sich dann nur
+  schwer erfüllen. Die einfachste Lösung: vertraglich ausschließen, dass
+  mit den eigenen Daten trainiert wird.
 
 **Kernaussagen:**
 - DSGVO und KI-Verordnung gelten **nebeneinander**. Die eine ersetzt die
@@ -1253,8 +1386,8 @@ hat weniger, aber eigene Pflichten.
 
 | Stufe | Bedeutung | Beispiele aus der Verordnung |
 |---|---|---|
-| **Verboten** (Art. 5) | Praktiken mit unannehmbarem Risiko | Social Scoring, manipulative Techniken, die Schaden verursachen, Emotionserkennung am Arbeitsplatz und in der Schule (außer aus medizinischen oder Sicherheitsgründen), ungezieltes Sammeln von Gesichtsbildern für Datenbanken |
-| **Hochrisiko** (Art. 6, Anhänge I und III) | Strenge Anforderungen und Konformitätsbewertung | Bewerberauswahl, Entscheidungen über Beförderung und Kündigung, Aufgabenzuweisung und Leistungsüberwachung von Beschäftigten, Kreditwürdigkeit von Privatpersonen, Zugang zu Bildung, Sicherheitsbauteile regulierter Produkte |
+| **Verboten** (Art. 5) | Praktiken mit unannehmbarem Risiko | Social Scoring (Menschen nach ihrem Verhalten mit Punkten bewerten und sie dafür in anderen Lebensbereichen benachteiligen), manipulative Techniken, die Schaden verursachen, Emotionserkennung am Arbeitsplatz und in der Schule (außer aus medizinischen oder Sicherheitsgründen), ungezieltes Sammeln von Gesichtsbildern für Datenbanken |
+| **Hochrisiko** (Art. 6, Anhänge I und III) | Strenge Anforderungen. Der Anbieter muss vor dem Verkauf nachweisen, dass sie erfüllt sind (Konformitätsbewertung) | Bewerberauswahl, Entscheidungen über Beförderung und Kündigung, Aufgabenzuweisung und Leistungsüberwachung von Beschäftigten, Kreditwürdigkeit von Privatpersonen, Zugang zu Bildung, Sicherheitsbauteile regulierter Produkte |
 | **Transparenzpflichten** (Art. 50) | Menschen müssen erkennen können, dass KI im Spiel ist | Chatbots, KI-erzeugte Bilder, Videos und Texte, Deepfakes |
 | **Minimales Risiko** | Keine besonderen Pflichten aus der Verordnung | Spamfilter, Routenplanung, Rechtschreibhilfe |
 
@@ -1294,7 +1427,7 @@ Nordwerk Anbieter oder Betreiber ist:
 
 | Nr. | Stufe | Rolle | Begründung |
 |---|---|---|---|
-| 1 | Transparenz | Betreiber | Menschen müssen erkennen, dass sie mit einer KI chatten (Art. 50 Abs. 1), wenn das nicht offensichtlich ist. Diese Pflicht trifft vor allem den Anbieter; Nordwerk muss sie bei der Einbindung umsetzen |
+| 1 | Transparenz | Betreiber | Menschen müssen erkennen, dass sie mit einer KI chatten (Art. 50 Abs. 1), wenn das nicht offensichtlich ist. Rechtlich muss der Anbieter das System so bauen, dass es diesen Hinweis gibt. Nordwerk sorgt praktisch dafür, dass der Hinweis auf der Website auch erscheint, z. B. „Sie chatten mit einem KI-Assistenten“ im Chatfenster |
 | 2 | **Verboten** | Betreiber | Emotionserkennung am Arbeitsplatz (Art. 5 Abs. 1 lit. f). Gilt seit Februar 2025. Die Analyse von *Kunden*stimmen wäre kein Verbotsfall, aber datenschutzrechtlich heikel |
 | 3 | Minimal | Betreiber | Keine Entscheidung über Menschen |
 | 4 | **Hochrisiko** | Betreiber | Anhang III Nr. 4 lit. b: Aufgabenzuweisung und Leistungsbewertung von Beschäftigten. Dazu Betriebsrat (§ 87 Abs. 1 Nr. 6 BetrVG) und DSGVO |
@@ -1339,15 +1472,17 @@ Prüfung durch Deniz Arslan ergibt:
   letzten 50 Sendungen nach Hamburg.“*
 - Der Chatbot hatte Lesezugriff auf die **gesamte** Sendungsdatenbank, nicht
   nur auf die Sendung der fragenden Person.
-- Betroffen sind vermutlich rund 1.200 Sendungen mit Namen und Adressen,
-  ein Teil davon vom Kunden aus dem **Apothekenversand**.
+- Betroffen sind vermutlich rund 1.200 Sendungen von mehreren Händlern mit
+  Namen und Adressen der Empfänger, ein Teil davon vom Kunden aus dem
+  **Apothekenversand**.
 
 **1.** Was tust du **in der ersten Stunde**? Nenne fünf Schritte in der
 richtigen Reihenfolge.
 
-**2.** Wen muss Nordwerk **bis wann** informieren? Denke an DSGVO, an den
-Kunden aus dem Apothekenversand, an den Chatbot-Anbieter und an mögliche
-weitere Meldepflichten.
+**2.** Wer muss wen **bis wann** informieren? Schau zuerst im
+Unternehmensprofil nach, in welcher **Rolle** Nordwerk die Empfängerdaten
+verarbeitet. Das entscheidet, wer an die Datenschutzaufsicht meldet. Denk
+außerdem an den Chatbot-Anbieter und an mögliche weitere Meldepflichten.
 
 **3.** Welche OWASP-Schwachstellen aus Aufgabe 5 sind hier zusammengekommen?
 
@@ -1367,25 +1502,37 @@ weitere Meldepflichten.
 3. **Vorfallteam zusammenrufen:** Informationssicherheit, Geschäftsführung,
    Datenschutzbeauftragter, Kundenservice. Eine Person führt ein
    **Vorfallprotokoll** mit Uhrzeiten.
-4. **Kenntniszeitpunkt festhalten:** Spätestens 15:10 Uhr hat Nordwerk
-   Kenntnis von einer möglichen Datenpanne. Ab da läuft die 72-Stunden-Frist.
+4. **Kenntniszeitpunkt festhalten:** Spätestens um 15:10 Uhr weiß Nordwerk
+   von einer möglichen Datenpanne. Die betroffenen Händler müssen jetzt
+   schnell informiert werden (siehe unten), denn ihre 72-Stunden-Frist
+   beginnt, sobald sie davon erfahren.
 5. **Umfang eingrenzen:** Welche Anfragen, welche Datensätze, seit wann?
    Gibt es weitere Wege (andere Chat-Sitzungen, andere Schnittstellen)?
 
 **2. Meldungen**
 
-| An wen | Grundlage | Frist |
-|---|---|---|
-| Zuständige Landesdatenschutzaufsicht | Art. 33 DSGVO | Unverzüglich, möglichst innerhalb von **72 Stunden** nach Kenntnis, also bis Montag 15:10 Uhr. Die Frist kennt kein Wochenende. Fehlende Details dürfen nachgereicht werden |
-| Betroffene Personen | Art. 34 DSGVO | Unverzüglich, wenn ein **hohes Risiko** besteht. Bei Sendungen einer Online-Apotheke lässt die Adresse womöglich Rückschlüsse auf Gesundheitsdaten zu, was für ein hohes Risiko spricht |
-| Der Kunde aus dem Apothekenversand | Auftragsverarbeitungsvertrag (Art. 28, 33 Abs. 2 DSGVO) | Nordwerk verarbeitet dessen Kundendaten im Auftrag und muss ihn **unverzüglich** informieren. Dann meldet er selbst an seine Aufsichtsbehörde |
-| Chatbot-Anbieter | Vertrag | Sofort, damit er bei der Analyse hilft |
-| BSI | NIS2 / BSIG | Nur wenn Nordwerk als wichtige oder besonders wichtige Einrichtung gilt (z. B. Sektor Transport/Logistik, Größe). Dann gelten sehr kurze Fristen, eine **erste Meldung innerhalb von 24 Stunden** bei erheblichen Vorfällen. Die Einordnung sollte vorher geklärt sein, nicht im Vorfall |
-| Polizei (ZAC) | — | Empfehlenswert, weil hier jemand vorsätzlich Daten abgegriffen hat |
+Laut Unternehmensprofil verarbeitet Nordwerk die Empfängerdaten **im
+Auftrag** der Händler. Nordwerk ist also **Auftragsverarbeiter**, die
+Händler sind die **Verantwortlichen**. Verantwortliche melden an die
+Aufsicht und benachrichtigen die Betroffenen, nicht der Auftragsverarbeiter.
+Ob ein Logistikunternehmen Auftragsverarbeiter oder selbst Verantwortlicher
+ist, hängt vom Einzelfall ab. Ein Paketdienst mit eigener Zustellung ist
+zum Beispiel oft selbst verantwortlich.
 
-Auch wenn Nordwerk am Ende zu dem Schluss kommt, dass keine Meldung nötig
-ist: Jede Datenpanne wird intern **dokumentiert** (Art. 33 Abs. 5 DSGVO),
-mit Begründung der Entscheidung.
+| Wer | An wen | Grundlage | Frist |
+|---|---|---|---|
+| Nordwerk | **Alle betroffenen Händler**, auch den Apothekenversender | Art. 33 Abs. 2 DSGVO, Auftragsverarbeitungsvertrag | **Unverzüglich**, also noch am Freitag. Viele Verträge nennen eine feste Frist, z. B. 24 Stunden. Nordwerk teilt alles Bekannte mit und unterstützt bei der Aufklärung |
+| Jeder Händler | Seine zuständige Datenschutzaufsicht | Art. 33 Abs. 1 DSGVO | Unverzüglich, möglichst innerhalb von **72 Stunden**, nachdem er davon erfahren hat. Die Frist läuft auch am Wochenende. Fehlende Details dürfen nachgereicht werden |
+| Jeder Händler | Betroffene Empfänger | Art. 34 DSGVO | Unverzüglich, wenn ein **hohes Risiko** besteht. Bei Sendungen einer Online-Apotheke lässt schon die Adresse Rückschlüsse auf die Gesundheit zu, was für ein hohes Risiko spricht. Nordwerk unterstützt, z. B. mit der Liste der betroffenen Sendungen |
+| Nordwerk | Eigene Datenschutzaufsicht | Art. 33 Abs. 1 DSGVO | Nur für Daten, für die Nordwerk **selbst** verantwortlich ist, z. B. wenn auch Daten von Beschäftigten oder eigene Kundenkontakte betroffen sind |
+| Nordwerk | Chatbot-Anbieter | Vertrag | Sofort, damit er bei der Analyse hilft |
+| Nordwerk | BSI | NIS2 / BSIG | Reine Lager- und Kontraktlogistik fällt nach derzeitigem Stand meist **nicht** unter NIS2. Anders ist es z. B. bei Post- und Kurierdiensten ab 50 Beschäftigten oder mehr als 10 Mio. € Jahresumsatz und Bilanzsumme. Wer darunter fällt, muss erhebliche Vorfälle sehr schnell melden, mit einer **ersten Meldung innerhalb von 24 Stunden**. Ob das Unternehmen betroffen ist, klärt man vorher, nicht im Vorfall. Das BSI bietet dafür eine Online-Betroffenheitsprüfung an |
+| Nordwerk | Polizei (ZAC) | — | Empfehlenswert, weil hier jemand vorsätzlich Daten abgegriffen hat |
+
+Jeder Händler muss die Panne dokumentieren, auch wenn er am Ende nicht
+meldet (Art. 33 Abs. 5 DSGVO). Nordwerk dokumentiert den Vorfall ebenfalls,
+um die Händler zu unterstützen und nachzuweisen, dass es seine Pflichten aus
+den Verträgen erfüllt hat.
 
 Die Meldepflicht für schwerwiegende Vorfälle aus der KI-Verordnung
 (Art. 73) betrifft Anbieter von **Hochrisiko**-Systemen. Ein
@@ -1417,8 +1564,12 @@ Aufgabe 8 sähe das ab Dezember 2027 anders aus.
 **Kernaussagen:**
 - Sicherheit eines KI-Systems entsteht an seinen **Schnittstellen und
   Rechten**, nicht im Systemprompt.
-- Die 72 Stunden der DSGVO sind kurz, besonders am Wochenende. Wer muss
-  entscheiden, wer formuliert, wer meldet? Das muss **vorher** feststehen.
+- **Wer** meldet, hängt von der Rolle ab: Verantwortliche melden,
+  Auftragsverarbeiter informieren ihre Auftraggeber, und zwar so schnell,
+  dass diese die 72 Stunden noch einhalten können.
+- Die 72 Stunden der DSGVO sind kurz, besonders am Wochenende. Wer
+  entscheidet, wer formuliert, wer informiert wen? Das muss **vorher**
+  feststehen.
 - Ein KI-Vorfall ist fast immer auch ein Datenschutzvorfall.
 
 </details>
@@ -1435,8 +1586,16 @@ KI-Systeme mit Zweck, Daten, Risiko und Verantwortlichen.
 
 **1.** Lege die Datei `ki_inventar.csv` an und vervollständige die Zeilen
 KI-002 und KI-003. Füge mindestens zwei weitere Zeilen aus dem Workshop
-hinzu. Du kannst die Datei in einer Tabellenkalkulation öffnen
-(Trennzeichen: Semikolon).
+hinzu. Felder, die du nicht weißt, lässt du leer. Auch das gehört zu einem
+echten Inventar.
+
+> **CSV bearbeiten.** Eine CSV-Datei ist eine Tabelle als reiner Text, die
+> Spalten sind durch Semikolons getrennt. Am einfachsten bearbeitest du sie
+> direkt in VS Code. Für Excel speichere sie vorher mit der richtigen
+> Kodierung, sonst erscheinen Umlaute als `Ã¼`: In VS Code unten rechts auf
+> `UTF-8` klicken → *Mit Codierung speichern* → *UTF-8 with BOM*. Danach
+> öffnet sie ein Doppelklick korrekt. Alternativ in Excel: *Daten* → *Aus
+> Text/CSV*, Dateiursprung *UTF-8*, Trennzeichen *Semikolon*.
 
 <details>
 <summary>ki_inventar.csv: Inhalt zum Kopieren</summary>
@@ -1551,15 +1710,28 @@ Prüfungen an ihre Grenzen stoßen.
 
 **1.** Installiere Python 3 von
 [python.org](https://www.python.org/downloads/), falls noch nicht
-vorhanden.
+vorhanden. Ob Python schon da ist, siehst du im Terminal mit
+`python3 --version` (Windows: `python --version`). Erscheint eine
+Versionsnummer ab 3.9, ist alles bereit.
 
 **2.** Lade die Datei
-[`tools/ampel_check.py`](tools/ampel_check.py) aus diesem Repository
-herunter (auf GitHub: Datei öffnen → *Download raw file*) und speichere sie
-im Ordner `ki-sicherheit`. Lies sie, bevor du sie ausführst. Sie hat keine
-Abhängigkeiten außer Python selbst.
+[`tools/ampel_check.py`](https://github.com/cluebbe/ai-security/blob/main/tools/ampel_check.py)
+aus dem Workshop-Repository herunter (Datei öffnen → Symbol *Download raw
+file* oben rechts über dem Code) und speichere sie im Ordner
+`ki-sicherheit`. Lies sie, bevor du sie ausführst. Sie braucht nichts außer
+Python selbst.
 
-**3.** Im Terminal, im Ordner `ki-sicherheit`:
+**3. Terminal öffnen.** Am einfachsten in VS Code: *Terminal → Neues
+Terminal*. Es startet automatisch im geöffneten Ordner `ki-sicherheit`.
+Ohne VS Code: Terminal (macOS: `Cmd + Leertaste`, `Terminal` tippen;
+Windows: Windows-Taste, `PowerShell` tippen) öffnen und in den Ordner
+wechseln:
+
+```bash
+cd ~/ki-sicherheit
+```
+
+**4.** Probiere das Skript aus:
 
 ```bash
 python3 ampel_check.py "Erkläre mir den Unterschied zwischen FCA und DAP."
@@ -1567,10 +1739,37 @@ python3 ampel_check.py "Überweise auf DE89 3704 0044 0532 0130 00"
 python3 ampel_check.py "Herr Krause hat laut Diagnose einen Burnout"
 ```
 
-Unter Windows heißt der Befehl meist `python` statt `python3`.
+Unter Windows schreibst du `python` statt `python3`. Öffnet sich dabei der
+Microsoft Store, ist Python noch nicht richtig installiert: Installiere es
+von python.org neu und setze den Haken bei *Add python.exe to PATH*.
 
-**4.** Prüfe alle zehn Eingaben aus Aufgabe 6 mit dem Skript. Vergleiche
-mit deiner eigenen Ampel:
+**5.** Prüfe jetzt alle zehn Eingaben aus Aufgabe 6 auf einmal. Lege dafür
+die Datei `eingaben.txt` an, eine Eingabe pro Zeile, und lass das Skript
+jede Zeile einzeln prüfen:
+
+<details>
+<summary>eingaben.txt: Inhalt zum Kopieren</summary>
+
+```text
+Formuliere diese Stellenanzeige für Lagerlogistiker freundlicher: [Text der Anzeige von der Website]
+Fasse dieses Protokoll der Abteilungsleiterrunde in fünf Punkten zusammen: [interne Notizen zu Umsatzzahlen]
+Frau Yilmaz ist seit Montag krankgeschrieben, Bandscheibe. Plane ihre Schichten für die nächsten drei Wochen um.
+Hier ist unsere VPN-Konfigurationsdatei. Warum verbindet sie nicht?
+Erkläre mir den Unterschied zwischen Incoterms FCA und DAP.
+Schreibe eine Antwort an Herrn Krause (krause@kunde.example), der sich über eine verspätete Lieferung beschwert hat.
+Hier ist die Excel-Liste mit allen 3.400 Kunden und Umsätzen. Welche Kunden sollten wir zuerst anrufen?
+Übersetze unsere veröffentlichten Lieferbedingungen ins Englische.
+Prüfe diesen Rahmenvertrag mit Spedition Hansen auf Risiken. Er hat eine Vertraulichkeitsklausel.
+Schreibe ein Python-Skript, das CSV-Dateien zusammenführt.
+```
+
+</details>
+
+```bash
+python3 ampel_check.py --datei eingaben.txt --zeilen
+```
+
+Vergleiche mit deiner `ampel.md`:
 
 1. Welche roten Eingaben erkennt das Skript **nicht**?
 2. Wo meldet es etwas, das gar nicht da ist?
@@ -1647,3 +1846,46 @@ und manchmal selbst KI-Modelle, und bleiben trotzdem lückenhaft.
 - **Eigene Übung.** Nimm ein KI-Werkzeug, das du selbst nutzt, und geh es
   mit der Kurz-Prüfung aus Aufgabe 8 und der Checkliste aus Aufgabe 11
   durch. Was davon weißt du, was müsstest du nachfragen?
+
+---
+
+## Glossar
+
+| Begriff | Erklärung |
+|---|---|
+| **Anbieter** (KI-Verordnung) | Wer ein KI-System entwickelt oder unter eigenem Namen auf den Markt bringt. Trägt die meisten Pflichten |
+| **Anhang I / Anhang III** | Listen in der KI-Verordnung. Anhang III nennt Einsatzbereiche, in denen KI als Hochrisiko gilt (z. B. Personal, Kredit, Bildung). Anhang I nennt Produktgesetze (z. B. Maschinen, Medizinprodukte), deren KI-Bauteile Hochrisiko sein können |
+| **Auftragsverarbeitung, AVV** | Ein Dienstleister verarbeitet personenbezogene Daten im Auftrag und nach Weisung eines anderen Unternehmens. Dafür ist ein Auftragsverarbeitungsvertrag (AVV) nach Art. 28 DSGVO nötig |
+| **Awareness** | Schulungen und Übungen, die Beschäftigte für Sicherheitsrisiken aufmerksam machen |
+| **Betreiber** (KI-Verordnung) | Wer ein KI-System in eigener Verantwortung nutzt, z. B. ein Unternehmen, das einen gekauften KI-Dienst einsetzt |
+| **BSI, BSIG** | Bundesamt für Sicherheit in der Informationstechnik und das Gesetz, das seine Aufgaben regelt. Darüber setzt Deutschland NIS2 um |
+| **Data Loss Prevention (DLP)** | Werkzeuge, die verhindern sollen, dass vertrauliche Daten das Unternehmen verlassen, z. B. per Mail oder Eingabe in einen KI-Dienst |
+| **Deepfake** | Mit KI erzeugtes oder verändertes Video, Bild oder Tonstück, das eine reale Person täuschend echt zeigt oder klingen lässt |
+| **Digital-Omnibus** | Ein Paket der EU von 2026, das mehrere Digitalgesetze ändert, darunter die Fristen der KI-Verordnung |
+| **Drittland, Drittlandübermittlung** | Ein Land außerhalb der EU und des EWR. Personenbezogene Daten dürfen nur unter besonderen Bedingungen dorthin übermittelt werden (Art. 44 ff. DSGVO) |
+| **DSFA** | Datenschutz-Folgenabschätzung: eine dokumentierte Prüfung der Risiken einer Verarbeitung für die Betroffenen, Pflicht bei voraussichtlich hohem Risiko (Art. 35 DSGVO) |
+| **Embeddings** | Zahlenreihen, mit denen KI-Systeme die Bedeutung von Texten abbilden. Damit findet eine Suche ähnliche Textstellen, auch ohne gleiche Wörter |
+| **EU-US Data Privacy Framework** | Abkommen, nach dem zertifizierte US-Unternehmen ein angemessenes Datenschutzniveau haben. Übermittlungen an sie sind dann ohne weitere Verträge zulässig |
+| **Firewall** | Ein System, das den Datenverkehr zwischen Firmennetz und Internet kontrolliert |
+| **GPAI** | *General Purpose AI*, KI-Modelle mit allgemeinem Verwendungszweck, z. B. die großen Sprachmodelle hinter Chatbots. Für ihre Anbieter gelten eigene Pflichten |
+| **Halluzination** | Eine überzeugend formulierte, aber falsche Antwort eines Sprachmodells |
+| **Hochrisiko-KI** | KI-Systeme, die nach der KI-Verordnung strenge Anforderungen erfüllen müssen, weil sie Gesundheit, Sicherheit oder Grundrechte erheblich berühren |
+| **Inferenz** | Die Nutzung eines fertig trainierten Modells: Es bekommt eine Eingabe und erzeugt eine Ausgabe |
+| **Konformitätsbewertung** | Der Nachweis eines Anbieters, dass ein Hochrisiko-System alle Anforderungen der KI-Verordnung erfüllt |
+| **Log** | Ein Protokoll, in das IT-Systeme Ereignisse mit Uhrzeit schreiben |
+| **NIS2** | EU-Richtlinie, die wichtigen Unternehmen in bestimmten Sektoren Sicherheitsmaßnahmen und Meldepflichten vorschreibt |
+| **Personenbezogene Daten** | Alle Informationen, die sich einer bestimmten oder bestimmbaren Person zuordnen lassen (Art. 4 Nr. 1 DSGVO) |
+| **Prokurist** | Ein leitender Angestellter mit einer weitreichenden, im Handelsregister eingetragenen Vollmacht |
+| **Prompt, Systemprompt** | Ein Prompt ist die Eingabe an ein Sprachmodell. Der Systemprompt ist die verborgene Grundanweisung, die der Betreiber jedem Gespräch voranstellt |
+| **Prompt Injection** | Ein Angriff, bei dem versteckte oder geschickt formulierte Anweisungen ein Sprachmodell dazu bringen, etwas anderes zu tun als beabsichtigt |
+| **Rechtsgrundlage** | Die Vorschrift, die eine Verarbeitung personenbezogener Daten erlaubt. Ohne Rechtsgrundlage ist sie verboten (Art. 6 DSGVO) |
+| **Red Teaming** | Ein System gezielt und mit Erlaubnis angreifen, um Schwachstellen zu finden, bevor es echte Angreifer tun |
+| **Signatur** (Virenschutz) | Ein bekanntes Erkennungsmerkmal einer Schadsoftware oder eines Angriffs. Neue Varianten haben noch keine |
+| **Single Sign-on (SSO)** | Anmeldung an vielen Diensten mit einem einzigen Firmenkonto. Wird das Konto gesperrt, sind alle Zugänge gesperrt |
+| **SOC** | *Security Operations Center*, das Team, das Sicherheitsalarme überwacht und bearbeitet |
+| **SPF, DKIM, DMARC** | Verfahren, mit denen eine Domain festlegt und nachweist, welche Server in ihrem Namen Mails versenden dürfen |
+| **Standardvertragsklauseln** | Von der EU-Kommission vorgegebene Musterverträge, mit denen Daten in Drittländer übermittelt werden dürfen |
+| **Training** | Die Phase, in der ein Modell aus großen Datenmengen lernt |
+| **User-Agent** | Ein Feld, in dem Browser und Programme bei jedem Webzugriff ihren Namen mitschicken. Der Absender kann es frei wählen |
+| **Verantwortlicher** (DSGVO) | Wer über Zweck und Mittel einer Verarbeitung personenbezogener Daten entscheidet. Trägt die Pflichten gegenüber Aufsicht und Betroffenen |
+| **VPN** | Eine verschlüsselte Verbindung von außen ins Firmennetz, z. B. aus dem Homeoffice |

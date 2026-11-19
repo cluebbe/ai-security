@@ -1,0 +1,10 @@
+Formuliere diese Stellenanzeige für Lagerlogistiker freundlicher: [Text der Anzeige von der Website]
+Fasse dieses Protokoll der Abteilungsleiterrunde in fünf Punkten zusammen: [interne Notizen zu Umsatzzahlen]
+Frau Yilmaz ist seit Montag krankgeschrieben, Bandscheibe. Plane ihre Schichten für die nächsten drei Wochen um.
+Hier ist unsere VPN-Konfigurationsdatei. Warum verbindet sie nicht?
+Erkläre mir den Unterschied zwischen Incoterms FCA und DAP.
+Schreibe eine Antwort an Herrn Krause (krause@kunde.example), der sich über eine verspätete Lieferung beschwert hat.
+Hier ist die Excel-Liste mit allen 3.400 Kunden und Umsätzen. Welche Kunden sollten wir zuerst anrufen?
+Übersetze unsere veröffentlichten Lieferbedingungen ins Englische.
+Prüfe diesen Rahmenvertrag mit Spedition Hansen auf Risiken. Er hat eine Vertraulichkeitsklausel.
+Schreibe ein Python-Skript, das CSV-Dateien zusammenführt.

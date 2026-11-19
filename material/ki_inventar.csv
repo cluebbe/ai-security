@@ -1,4 +1,4 @@
-id;werkzeug;zweck;fachbereich;anbieter;rolle_nordwerk;daten_ampel;personenbezug;risikostufe_ki_vo;dsfa;verantwortlich;status;naechste_pruefung
+﻿id;werkzeug;zweck;fachbereich;anbieter;rolle_nordwerk;daten_ampel;personenbezug;risikostufe_ki_vo;dsfa;verantwortlich;status;naechste_pruefung
 KI-001;Office-KI-Assistenz (Unternehmenslizenz);Texte entwerfen, Besprechungen zusammenfassen;Verwaltung;Cloud-Anbieter der Office-Suite;Betreiber;Gelb;ja;minimal;geprüft, nicht erforderlich;Deniz Arslan;Pilot (20 Nutzende);2027-05-01
 KI-002;Website-Chatbot Kundenservice;Fragen zum Sendungsstatus beantworten;Kundenservice;;;;;;;;;
 KI-003;Bewerber-Vorauswahl;;Personal;US-Anbieter;;;;;;;geplant;

@@ -9,7 +9,12 @@ Workshop geht es darum, zu sehen, was solche Muster finden — und was nicht.
 Aufruf:
     python3 ampel_check.py "Text, der geprüft werden soll"
     python3 ampel_check.py --datei prompt.txt
+    python3 ampel_check.py --datei eingaben.txt --zeilen
     echo "Text" | python3 ampel_check.py
+
+Mit --zeilen wird jede Zeile der Eingabe einzeln geprüft. Mit --exitcode
+endet das Programm bei Gelb mit 1 und bei Rot mit 2, z. B. für den Einsatz
+in anderen Skripten. Ohne diese Option endet es immer mit 0.
 """
 
 import argparse
@@ -78,23 +83,41 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Einfacher Ampel-Check für KI-Prompts")
     parser.add_argument("text", nargs="?", help="Zu prüfender Text")
     parser.add_argument("--datei", help="Text aus einer Datei lesen")
+    parser.add_argument("--zeilen", action="store_true", help="Jede Zeile einzeln prüfen")
+    parser.add_argument("--exitcode", action="store_true",
+                        help="Bei Gelb mit 1, bei Rot mit 2 beenden")
     args = parser.parse_args()
 
     if args.datei:
-        with open(args.datei, encoding="utf-8") as f:
+        with open(args.datei, encoding="utf-8-sig") as f:
             text = f.read()
     elif args.text:
         text = args.text
     else:
         text = sys.stdin.read()
 
-    ergebnis, funde = pruefen(text)
-    print(f"Ampel: {ergebnis}")
-    for farbe, name, wert in funde:
-        print(f"  [{farbe}] {name}: {wert}")
-    if ergebnis == GRUEN:
-        print("  Keine Muster gefunden. Das heißt nicht, dass der Text unbedenklich ist.")
-    return {GRUEN: 0, GELB: 1, ROT: 2}[ergebnis]
+    if args.zeilen:
+        texte = [zeile for zeile in text.splitlines() if zeile.strip()]
+    else:
+        texte = [text]
+
+    gesamt = GRUEN
+    for nr, eintrag in enumerate(texte, start=1):
+        ergebnis, funde = pruefen(eintrag)
+        if args.zeilen:
+            kurz = eintrag if len(eintrag) <= 60 else eintrag[:57] + "..."
+            print(f"{nr:2}. {kurz}")
+        print(f"Ampel: {ergebnis}")
+        for farbe, name, wert in funde:
+            print(f"  [{farbe}] {name}: {wert}")
+        if ergebnis == GRUEN:
+            print("  Keine Muster gefunden. Das heißt nicht, dass der Text unbedenklich ist.")
+        if args.zeilen:
+            print()
+        if RANG[ergebnis] > RANG[gesamt]:
+            gesamt = ergebnis
+
+    return RANG[gesamt] if args.exitcode else 0
 
 
 if __name__ == "__main__":

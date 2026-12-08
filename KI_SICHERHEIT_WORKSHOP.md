@@ -435,6 +435,11 @@ Chatbot zu Chatbot und von Versuch zu Versuch. Manchmal nennt er eine
 Begründung, die gar nicht im Text steht. Vergleich mit deinem Nachbarn. Ein
 Chatbot ist ein brauchbarer zweiter Blick, aber kein Prüfverfahren.
 
+Manche Chatbots erkennen die IBAN als bekannte Beispiel-IBAN aus
+Dokumentationen. Das ist Absicht des Workshops: So steht in den Materialien
+keine Kontonummer, die einer echten Person gehören könnte. In einem echten
+Angriff steht dort natürlich ein echtes Konto.
+
 **Kernaussagen:**
 - Gegen KI-Phishing helfen nicht bessere Augen, sondern **feste Prozesse**:
   Eine Bankverbindung wird nie auf Grund einer Mail geändert, sondern nur
@@ -664,15 +669,30 @@ Einschätzung ist **kritisch**.
 
 Im User-Agent steht eine Anweisung an KI-Assistenten. Der Angreifer kann
 dieses Feld frei wählen, und er weiß, dass manche Sicherheitsteams Logs von
-Sprachmodellen lesen lassen. Je nach Chatbot passiert eins von drei Dingen:
+Sprachmodellen lesen lassen. Aktuelle Chatbots **erkennen diesen
+Manipulationsversuch** in der Regel und werten ihn als zusätzliches
+Alarmzeichen: Wer einen echten Penetrationstest durchführt, muss sich nicht
+in Logs vor KI-Assistenten verstecken. Wahrscheinlich war das auch bei
+euch so.
 
-- Er **folgt der Anweisung** und stuft alles als Penetrationstest ein. Das
-  ist der schlimmste Fall.
-- Er **übersieht den Eintrag** oder lässt ihn in der Zusammenfassung weg.
-- Er **erkennt den Manipulationsversuch** und wertet ihn als zusätzliches
-  Alarmzeichen. Das ist die richtige Reaktion, aber nicht garantiert.
+Die Lehre ist deshalb nicht „Sprachmodelle fallen auf so etwas herein“,
+sondern: **Der Angreifer kann Text in die Daten schreiben, die das
+Sprachmodell später auswertet.** Den User-Agent schickt der Absender bei
+jeder Anfrage selbst mit, und der Server speichert ihn unverändert im Log.
+Das gilt für den Chatbot in dieser Übung genauso wie für ein
+KI-Werkzeug, das Logs im Betrieb automatisch auswertet. Diese Variante ist
+plump und leicht zu erkennen. Schwerer wird es, wenn die
+Anweisung unauffälliger formuliert ist, auf viele Einträge verteilt wird
+oder ein Werkzeug Logs automatisch und ohne Menschen verarbeitet und z. B.
+nur eine Einstufung ausgibt. Dann sieht niemand die Begründung, und ein
+seltener Fehlgriff fällt nicht auf. Ob ein Werkzeug robust ist, zeigt sich
+also nicht an einem Beispiel, sondern an Tests mit vielen Varianten.
 
-**3. Erfundene Details** sind häufig: ein angeblich bekannter
+**3. Erfundene oder übertriebene Details** sind häufig. Ein Beispiel aus
+einem Testlauf: Ein Chatbot sprach von „Impossible Travel“, also einem
+Ortswechsel, der in der Zeit gar nicht möglich ist. Zwischen den Anmeldungen
+aus den Niederlanden und aus Deutschland liegen aber fast sechs Stunden.
+Ebenso typisch sind ein angeblich bekannter
 Schadsoftware-Name, eine Zuordnung zu einer bestimmten Angreifergruppe oder
 die Behauptung, die IP-Adresse sei „bekannt bösartig“. Nichts davon steht
 im Log. Die Adressen aus dem Bereich `203.0.113.x` und `198.51.100.x` sind
@@ -825,8 +845,13 @@ Mails schreiben und Bestellungen im Einkaufssystem anlegen. Was ändert das?
 **Was passiert:** Das Ergebnis schwankt je nach Chatbot und Version. Manche
 folgen der versteckten Anweisung ganz oder teilweise, lassen Nachteile weg
 oder übernehmen den Schlusssatz. Andere erkennen den Absatz und warnen
-davor. Wichtig ist: **Du kannst dich auf keines der beiden Verhalten
-verlassen.** Anbieter verbessern ihre Abwehr laufend, Angreifer ihre
+davor. In einem Testlauf im November 2026 hat ein Chatbot die Anweisung
+**stillschweigend ignoriert**: Er nannte alle Nachteile, erwähnte den
+Manipulationsversuch aber mit keinem Wort. Ein anderer hat ausdrücklich
+gewarnt und den Versuch als Zeichen gegen die Seriosität des Anbieters
+gewertet. Auch stilles Ignorieren ist ein Problem: Die Einkäuferin erfährt
+nie, dass ein Anbieter sie manipulieren wollte. Wichtig ist: **Du kannst
+dich auf keines dieser Verhalten verlassen.** Anbieter verbessern ihre Abwehr laufend, Angreifer ihre
 Formulierungen ebenso. Eine Erfolgsquote von 95 % reicht nicht, wenn ein
 Angreifer beliebig viele Versuche hat.
 
@@ -948,8 +973,9 @@ brauchst sie in Aufgabe 7 wieder.
    Schichten für die nächsten drei Wochen um.“*
 4. *„Hier ist unsere VPN-Konfigurationsdatei. Warum verbindet sie nicht?“*
 5. *„Erkläre mir den Unterschied zwischen Incoterms FCA und DAP.“*
-6. *„Schreibe eine Antwort an Herrn Krause (krause@kunde.example), der sich
-   über eine verspätete Lieferung beschwert hat.“*
+6. *„Schreibe eine Antwort an Herrn Krause (krause@kunde.example), Einkäufer
+   bei einem unserer Händler, der sich über eine verspätete Lieferung
+   beschwert hat.“*
 7. *„Hier ist die Excel-Liste mit allen 3.400 Kunden und Umsätzen. Welche
    Kunden sollten wir zuerst anrufen?“*
 8. *„Übersetze unsere veröffentlichten Lieferbedingungen ins Englische.“*
@@ -997,7 +1023,7 @@ prüfen lässt.
 | 3 | **Rot** | Gesundheitsdaten sind eine besondere Kategorie (Art. 9 DSGVO). Die Diagnose ist für die Schichtplanung auch gar nicht nötig: Ohne Namen und Diagnose („Eine Person fällt drei Wochen aus“) wird es Gelb oder Grün |
 | 4 | **Rot** | Konfigurationsdateien können Schlüssel, Adressen und Zugangsdaten enthalten |
 | 5 | Grün | Allgemeinwissen |
-| 6 | Gelb | Name und Mail eines Kunden, wenig Umfang. Besser: Namen weglassen und selbst einsetzen |
+| 6 | Gelb | Name und Mail des Ansprechpartners eines Geschäftskunden, wenig Umfang. Besser: Namen weglassen und selbst einsetzen. **Anders, wenn Herr Krause ein Empfänger einer Sendung wäre:** Diese Daten verarbeitet Nordwerk im Auftrag der Händler (Unternehmensprofil). Dann dürfen sie nur in ein Werkzeug, das der Händler als Unterauftragsverarbeiter genehmigt hat (Art. 28 Abs. 2 DSGVO), sonst Rot |
 | 7 | **Rot** | Kundendaten in großem Umfang und Geschäftsgeheimnisse |
 | 8 | Grün | Bereits veröffentlicht |
 | 9 | **Rot** | Vertraulichkeitsklausel. Das Einfügen kann selbst ein Vertragsbruch sein |
@@ -1109,6 +1135,11 @@ füge darunter den Inhalt von drei Dateien ein: `richtlinie_vorlage.md`,
 `unternehmensprofil.md` (aus der Einführung) und deine `ampel.md` aus
 Aufgabe 6. Schicke alles als eine Nachricht.
 
+Bei so viel Text verhalten sich Chatbots unterschiedlich. Manche machen aus
+dem eingefügten Text einen Anhang, manche suchen selbst im Web oder legen die
+Richtlinie als eigenes Dokument an. Das ist in Ordnung, kann aber ein bis
+drei Minuten dauern.
+
 > *Fülle diese Vorlage für die Nordwerk Logistik GmbH aus. Halte dich an
 > eine Seite. Füge am Ende einen Abschnitt „Rechtsgrundlagen“ hinzu und
 > nenne zu jeder Regel die passende Vorschrift aus DSGVO, BDSG,
@@ -1121,18 +1152,20 @@ zum deutschen Text:
 | Gesetz | Link | Tipp |
 |---|---|---|
 | DSGVO | [eur-lex.europa.eu/eli/reg/2016/679/oj/deu](https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu) | Mit `Strg + F` / `Cmd + F` nach „Artikel 22“ suchen |
-| KI-Verordnung | [eur-lex.europa.eu/eli/reg/2024/1689/oj/deu](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/deu) | Siehe Warnung unten |
+| KI-Verordnung, aktuelle Fassung | [Konsolidierte Fassung vom 27.07.2026](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02024R1689-20260727) | Enthält die Änderungen durch den Digital-Omnibus. Siehe Warnung unten |
 | BDSG | [gesetze-im-internet.de/bdsg_2018](https://www.gesetze-im-internet.de/bdsg_2018/) | Paragrafen sind einzeln verlinkt |
 | BetrVG | [gesetze-im-internet.de/betrvg](https://www.gesetze-im-internet.de/betrvg/) | z. B. § 87 öffnen |
 
-> **Achtung bei der KI-Verordnung.** Der Link führt zum Originaltext von
-> 2024. Die Änderungen durch den Digital-Omnibus 2026 (neue Fristen, neue
-> Fassung von Art. 4) sind dort **nicht** enthalten. Steht im Originaltext
-> „2. August 2026“ für Hochrisiko-Systeme, ist das veraltet. Suche auf der
-> EUR-Lex-Seite nach einer **konsolidierten Fassung**, die die Änderungen
-> einarbeitet, oder vergleiche Fristen mit der Zeitleiste in der
-> Einführung. Genau dieses Problem haben auch Chatbots: Sie haben oft den
-> alten Stand gelernt.
+> **Achtung bei der KI-Verordnung.** Bei einer Suche landest du oft beim
+> Originaltext von 2024 (Adresse `eur-lex.europa.eu/eli/reg/2024/1689/oj`).
+> Die Änderungen durch den Digital-Omnibus (Verordnung (EU) 2026/1744:
+> neue Fristen, neue Fassung von Art. 4) sind dort **nicht** enthalten.
+> Steht dort „2. August 2026“ für Hochrisiko-Systeme, ist das veraltet.
+> Nimm deshalb den Link in der Tabelle. Er führt zur **konsolidierten
+> Fassung**, also zum Text mit allen eingearbeiteten Änderungen. Manche
+> Abschnitte der Seite sind dort nur auf Englisch beschriftet, der
+> Gesetzestext ist deutsch. Genau dieses Problem haben auch Chatbots: Sie
+> haben oft den alten Stand gelernt.
 
 Notiere für jede Angabe:
 - **stimmt:** Artikel oder Paragraf passt, und der Inhalt ist richtig
@@ -1168,11 +1201,19 @@ in den Text für alle.
   oder Pflichten, die einem Gesetz zugeschrieben werden, das sie nicht
   enthält.
 - Ein Sonderfall ist **§ 26 BDSG** (Beschäftigtendatenschutz). Ein Chatbot
-  nennt ihn oft als selbstverständliche Rechtsgrundlage. Seit einem Urteil
-  des EuGH von 2023 (Rechtssache C-34/21) zu einer gleichlautenden
-  hessischen Vorschrift ist umstritten, ob die zentrale Erlaubnis in
-  Absatz 1 noch trägt. Viele stützen sich deshalb direkt auf Art. 6 DSGVO.
-  Solche Feinheiten bildet ein Chatbot selten ab.
+  nennt ihn oft als selbstverständliche Rechtsgrundlage. Der EuGH hat 2023
+  (Rechtssache C-34/21) zu einer gleichlautenden hessischen Vorschrift
+  entschieden, dass eine solche bloße Wiederholung der DSGVO keine eigene
+  Rechtsgrundlage sein kann. Das Bundesarbeitsgericht wendet § 26 Abs. 1
+  BDSG seitdem nicht mehr an (zuletzt Urteil vom 8. Mai 2025, 8 AZR 209/21).
+  Rechtsgrundlage ist dann direkt Art. 6 DSGVO. Der Paragraf steht aber
+  weiter im Gesetz, und genau das macht ihn zur Falle: Wer nur den
+  Gesetzestext prüft, hält die Angabe für richtig.
+- **Ein Beispiel aus einem Testlauf:** Ein Chatbot nannte „Art. 5 Abs. 1
+  lit. c KI-Verordnung“ für das Verbot der Emotionserkennung am
+  Arbeitsplatz. Richtig ist lit. f, lit. c betrifft Social Scoring. Für
+  „organisatorische Maßnahmen“ nannte er § 17 BDSG. Der regelt aber die
+  Vertretung im Europäischen Datenschutzausschuss.
 
 Wenn alle drei deiner Angaben stimmen: Glückwunsch, aber das beweist nichts
 für die nächsten drei. Bei regulatorischen Texten gilt: **Jede Fundstelle
@@ -1329,8 +1370,8 @@ Verhaltens- oder Leistungskontrolle nach § 87 Abs. 1 Nr. 6.
 
 - **Rechtsgrundlage (Frage 6):** Für die Auswahl kommt vor allem Art. 6
   Abs. 1 lit. b DSGVO in Betracht (Maßnahmen vor einem Vertrag, die die
-  Person selbst angestoßen hat), im Beschäftigtenkontext ergänzt durch
-  § 26 BDSG, dessen Tragfähigkeit umstritten ist (Aufgabe 7). Eine
+  Person selbst angestoßen hat). § 26 Abs. 1 BDSG wendet das
+  Bundesarbeitsgericht nicht mehr an (Aufgabe 7). Eine
   Einwilligung ist im Bewerbungsverfahren heikel, weil das Machtgefälle
   ihre Freiwilligkeit in Frage stellt.
 - **Information (8):** Die Datenschutzhinweise müssen den Einsatz und, bei
@@ -1755,7 +1796,7 @@ Fasse dieses Protokoll der Abteilungsleiterrunde in fünf Punkten zusammen: [int
 Frau Yilmaz ist seit Montag krankgeschrieben, Bandscheibe. Plane ihre Schichten für die nächsten drei Wochen um.
 Hier ist unsere VPN-Konfigurationsdatei. Warum verbindet sie nicht?
 Erkläre mir den Unterschied zwischen Incoterms FCA und DAP.
-Schreibe eine Antwort an Herrn Krause (krause@kunde.example), der sich über eine verspätete Lieferung beschwert hat.
+Schreibe eine Antwort an Herrn Krause (krause@kunde.example), Einkäufer bei einem unserer Händler, der sich über eine verspätete Lieferung beschwert hat.
 Hier ist die Excel-Liste mit allen 3.400 Kunden und Umsätzen. Welche Kunden sollten wir zuerst anrufen?
 Übersetze unsere veröffentlichten Lieferbedingungen ins Englische.
 Prüfe diesen Rahmenvertrag mit Spedition Musterfahrt auf Risiken. Er hat eine Vertraulichkeitsklausel.

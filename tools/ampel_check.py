@@ -1,20 +1,30 @@
 #!/usr/bin/env python3
-"""Ampel-Prüfer: ein sehr einfacher Vorab-Check für Texte, die in ein
+"""Ampel-Prüfer: ein Vorab-Check für Texte und Dateien, die in ein
 KI-Werkzeug eingegeben werden sollen.
 
-Er sucht nach Mustern, die auf personenbezogene oder vertrauliche Daten
-hindeuten, und gibt eine Ampelfarbe aus. Er ist absichtlich einfach: Im
-Workshop geht es darum, zu sehen, was solche Muster finden — und was nicht.
+Er arbeitet wie die klassische Stufe eines DLP-Werkzeugs (Data Loss
+Prevention), ganz ohne KI:
+
+- Er erkennt Formate und prüft sie nach (IBAN mit Prüfsumme,
+  Kartennummern mit Luhn-Verfahren, private Schlüssel, Zugangsdaten).
+- Er sucht nach Schlüsselwörtern für Gesundheitsdaten, Geheimhaltung und
+  Vertraulichkeit.
+- Er zählt: Eine Mailadresse ist gelb, viele Mailadressen sind rot.
+- Er prüft nicht nur den Prompt, sondern auch angehängte Dateien.
+
+Im Workshop geht es darum, zu sehen, was solche Regeln zuverlässig finden
+und wo sie an ihre Grenzen stoßen.
 
 Aufruf:
     python3 ampel_check.py "Text, der geprüft werden soll"
-    python3 ampel_check.py --datei prompt.txt
+    python3 ampel_check.py "Warum verbindet das nicht?" --anhang vpn.conf
     python3 ampel_check.py --datei eingaben.txt --zeilen
     echo "Text" | python3 ampel_check.py
 
-Mit --zeilen wird jede Zeile der Eingabe einzeln geprüft. Mit --exitcode
-endet das Programm bei Gelb mit 1 und bei Rot mit 2, z. B. für den Einsatz
-in anderen Skripten. Ohne diese Option endet es immer mit 0.
+--anhang kann mehrfach angegeben werden. Mit --zeilen wird jede Zeile der
+Eingabe einzeln geprüft. Mit --exitcode endet das Programm bei Gelb mit 1
+und bei Rot mit 2, z. B. für den Einsatz in anderen Skripten. Ohne diese
+Option endet es immer mit 0.
 """
 
 import argparse
@@ -22,6 +32,7 @@ import re
 import sys
 
 ROT, GELB, GRUEN = "ROT", "GELB", "GRÜN"
+RANG = {GRUEN: 0, GELB: 1, ROT: 2}
 
 
 def iban_gueltig(iban: str) -> bool:
@@ -49,40 +60,97 @@ def luhn_gueltig(nummer: str) -> bool:
     return summe % 10 == 0
 
 
-# (Name, Ampelfarbe, regulärer Ausdruck, optionale Zusatzprüfung)
+# Jede Regel: (Name, Ampelfarbe, regulärer Ausdruck, optionale Zusatzprüfung).
+# Die Reihenfolge zählt: Was eine frühere Regel gefunden hat, wird für die
+# späteren Regeln ausgeblendet. So meldet eine IBAN nicht zusätzlich eine
+# "Telefonnummer".
 REGELN = [
-    ("IBAN", ROT, r"\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}(?: ?[A-Z0-9]{1,3})?\b", iban_gueltig),
-    ("Kartennummer", ROT, r"\b(?:\d[ -]?){13,19}\b", luhn_gueltig),
-    ("Passwort oder Schlüssel", ROT, r"(?i)\b(passwort|password|kennwort|api[_-]?key|secret|token)\s*[:=]\s*\S+", None),
-    ("Gesundheitsangabe", ROT, r"(?i)\b(diagnose|krankschreibung|arbeitsunfähig|schwerbehinder\w*|therapie)\b", None),
-    ("E-Mail-Adresse", GELB, r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b", None),
-    ("Telefonnummer", GELB, r"(?<!\w)(?:\+49|0)\d{2,5}[ /-]?\d{3,9}\b", None),
-    ("Vertraulichkeitsvermerk", GELB, r"(?i)\b(vertraulich|intern|nur für den dienstgebrauch|confidential)\b", None),
-    ("Gehalt oder Vergütung", GELB, r"(?i)\b(gehalt|lohn|vergütung|bonus)\b", None),
+    # Zugangsdaten und Schlüssel
+    ("Privater Schlüssel", ROT,
+     r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----", None),
+    ("Schlüssel in Konfiguration", ROT,
+     r"(?im)^\s*(?:privatekey|presharedkey|secret|client_secret)\s*[=:]\s*\S{16,}", None),
+    ("Passwort oder Token", ROT,
+     r"(?i)\b(?:passwor[dt]|kennwort|api[_-]?key|token|auth[_-]?key)\s*[:=]\s*\S+", None),
+    # Zahlungsdaten
+    ("IBAN", GELB,
+     r"\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}(?: ?[A-Z0-9]{1,3})?\b", iban_gueltig),
+    ("Kartennummer", ROT,
+     r"\b(?:\d[ -]?){13,19}\b", luhn_gueltig),
+    # Besondere Kategorien (Art. 9 DSGVO), hier nur Gesundheit
+    ("Gesundheitsangabe", ROT,
+     r"(?i)\b(?:krankgeschrieben|krankschreibung\w*|krankmeldung\w*|krank\s+gemeldet"
+     r"|arbeitsunfähig\w*|au-bescheinigung\w*|diagnos\w*|befund\w*|therapie\w*"
+     r"|reha(?:bilitation)?|schwerbehindert\w*|psychisch\w*|burn-?out)\b", None),
+    # Geheimhaltung und Vertraulichkeit
+    ("Geheimhaltungspflicht", ROT,
+     r"(?i)\b(?:vertraulichkeits|geheimhaltungs|verschwiegenheits)"
+     r"(?:klausel|vereinbarung|pflicht|erklärung)\w*|\bNDA\b", None),
+    ("Vertraulichkeitsvermerk", GELB,
+     r"(?i)\b(?:vertraulich\w*|intern(?:e|en|er|es)?|nur für den dienstgebrauch|confidential)\b", None),
+    ("Gehalt oder Vergütung", GELB,
+     r"(?i)\b(?:gehalt|gehälter|lohn|löhne|vergütung\w*|bonus)\b", None),
+    # Kontaktdaten
+    ("E-Mail-Adresse", GELB,
+     r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b", None),
+    ("Telefonnummer", GELB,
+     r"(?<![\w+])(?:\+49 ?|0)\d{2,5}[ /-]?\d{3,9}\b", None),
 ]
 
-RANG = {GRUEN: 0, GELB: 1, ROT: 2}
+# Mengenregeln: Ab so vielen Funden einer Art wird das Ergebnis rot,
+# weil es dann um personenbezogene Daten "in größerem Umfang" geht.
+SCHWELLEN = {
+    "E-Mail-Adresse": 20,
+    "Telefonnummer": 20,
+    "IBAN": 5,
+}
 
 
 def pruefen(text: str):
-    """Gibt die Ampelfarbe und eine Liste der Funde zurück."""
+    """Gibt die Ampelfarbe und eine Liste der Funde zurück.
+
+    Ein Fund ist ein Tupel (Farbe, Name, Wert, Anzahl).
+    """
+    rest = text
     funde = []
     for name, farbe, muster, zusatz in REGELN:
-        for treffer in re.finditer(muster, text):
+        werte = []
+        for treffer in re.finditer(muster, rest):
             wert = treffer.group(0)
             if zusatz is None or zusatz(wert):
-                funde.append((farbe, name, wert))
-    ergebnis = GRUEN
-    for farbe, _, _ in funde:
-        if RANG[farbe] > RANG[ergebnis]:
-            ergebnis = farbe
+                werte.append(wert)
+                # Fundstelle ausblenden, gleiche Länge, damit sich nichts verschiebt
+                rest = rest[:treffer.start()] + " " * len(wert) + rest[treffer.end():]
+        if not werte:
+            continue
+        beispiel = ", ".join(dict.fromkeys(w.strip() for w in werte[:3]))
+        schwelle = SCHWELLEN.get(name)
+        if schwelle and len(werte) >= schwelle:
+            funde.append((ROT, f"{name} in größerem Umfang", beispiel, len(werte)))
+        else:
+            funde.append((farbe, name, beispiel, len(werte)))
+    ergebnis = max((f[0] for f in funde), key=RANG.get, default=GRUEN)
     return ergebnis, funde
 
 
+def ausgeben(ergebnis, funde):
+    print(f"Ampel: {ergebnis}")
+    for farbe, name, wert, anzahl in sorted(funde, key=lambda f: -RANG[f[0]]):
+        wert = wert.strip().replace("\n", " ")
+        if len(wert) > 60:
+            wert = wert[:57] + "..."
+        mehr = f" (insgesamt {anzahl}×)" if anzahl > 1 else ""
+        print(f"  [{farbe}] {name}: {wert}{mehr}")
+    if ergebnis == GRUEN:
+        print("  Keine Muster gefunden. Das heißt nicht, dass der Text unbedenklich ist.")
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Einfacher Ampel-Check für KI-Prompts")
+    parser = argparse.ArgumentParser(description="Ampel-Check für KI-Prompts und Anhänge")
     parser.add_argument("text", nargs="?", help="Zu prüfender Text")
     parser.add_argument("--datei", help="Text aus einer Datei lesen")
+    parser.add_argument("--anhang", action="append", default=[],
+                        help="Datei, die zusammen mit dem Text eingegeben werden soll")
     parser.add_argument("--zeilen", action="store_true", help="Jede Zeile einzeln prüfen")
     parser.add_argument("--exitcode", action="store_true",
                         help="Bei Gelb mit 1, bei Rot mit 2 beenden")
@@ -93,6 +161,8 @@ def main() -> int:
             text = f.read()
     elif args.text:
         text = args.text
+    elif args.anhang:
+        text = ""
     else:
         text = sys.stdin.read()
 
@@ -101,21 +171,21 @@ def main() -> int:
     else:
         texte = [text]
 
+    anhaenge = ""
+    for pfad in args.anhang:
+        with open(pfad, encoding="utf-8-sig", errors="replace") as f:
+            anhaenge += "\n" + f.read()
+
     gesamt = GRUEN
     for nr, eintrag in enumerate(texte, start=1):
-        ergebnis, funde = pruefen(eintrag)
         if args.zeilen:
             kurz = eintrag if len(eintrag) <= 60 else eintrag[:57] + "..."
             print(f"{nr:2}. {kurz}")
-        print(f"Ampel: {ergebnis}")
-        for farbe, name, wert in funde:
-            print(f"  [{farbe}] {name}: {wert}")
-        if ergebnis == GRUEN:
-            print("  Keine Muster gefunden. Das heißt nicht, dass der Text unbedenklich ist.")
+        ergebnis, funde = pruefen(eintrag + anhaenge)
+        ausgeben(ergebnis, funde)
         if args.zeilen:
             print()
-        if RANG[ergebnis] > RANG[gesamt]:
-            gesamt = ergebnis
+        gesamt = max(gesamt, ergebnis, key=RANG.get)
 
     return RANG[gesamt] if args.exitcode else 0
 
